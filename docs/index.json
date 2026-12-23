@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "title": "青禾创意工具",
+  "description": "AI创意坊等本地创作工具的 DSH 自定义插件市场。",
+  "metadata": {
+    "categories": {
+      "creative": {
+        "title": {
+          "en": "Creative tools",
+          "zh": "创意工具"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-creative",
+      "title": "AI创意坊",
+      "description": {
+        "en": "Local AI Creative Workshop bundle: project reading, titled poster previews, confirmation-gated video submission and video status lookup through a creative stdio MCP service, with a local-only web workbench, setup scripts and authorized samples.",
+        "zh": "AI创意坊本地工作台组合包：通过 creative stdio MCP 服务提供项目读取、带标题试排海报、需用户确认的视频提交和视频状态查询，并附带本机网页工作台、安装脚本与授权样例。"
+      },
+      "icon": "icon.svg",
+      "author": "kegully",
+      "homepage": "https://github.com/kegully/dsh-creative/tree/main/dsh-creative",
+      "repository": {
+        "url": "https://github.com/kegully/dsh-creative",
+        "directory": "dsh-creative"
+      },
+      "metadata": {
+        "category": "creative",
+        "keywords": [
+          "dsh",
+          "ai",
+          "creative",
+          "poster",
+          "video",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797852621,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/kegully/dsh-creative.git",
+            "commit": "0036c700f51d66c59dd2d9a3f082f1fd8dc04e62",
+            "path": "dsh-creative"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.2"
+          }
+        }
+      ]
+    }
+  ]
+}
