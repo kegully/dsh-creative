@@ -41,9 +41,9 @@ const PYTHON_PROBE = [
 function pluginVersion() {
   try {
     const manifest = JSON.parse(readFileSync(path.join(PACKAGE_DIR, 'package.json'), 'utf8'));
-    return typeof manifest.version === 'string' && manifest.version ? manifest.version : '0.1.0';
+    return typeof manifest.version === 'string' && manifest.version ? manifest.version : '0.1.1';
   } catch {
-    return '0.1.0';
+    return '0.1.1';
   }
 }
 
@@ -231,7 +231,7 @@ function guideText(paths, state, blockers, registrationError, checking = false) 
     '',
     '服务重名处理：',
     '本插件不会停用、修改或注销其他插件或配置提供的 creative 服务。发现重名时，本插件保留原服务并暂不注册。',
-    '请先在 DSH 的“插件”页停用占用 creative 的服务（例如 @local/creative-mcp），然后再次停用并启用本插件，或重启 DSH。',
+    '请先在 DSH 的“插件”页停用占用 creative 的服务，然后再次停用并启用本插件，或重启 DSH。',
     '若要恢复原服务，先停用本插件，再重新启用原服务。',
     '',
     '说明：',
