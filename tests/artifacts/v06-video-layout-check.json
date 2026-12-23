@@ -1,0 +1,318 @@
+{
+  "1440": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "documentOverflow": false,
+    "scrollWidth": 1440,
+    "actions": [
+      {
+        "action": "recognition",
+        "left": 110,
+        "right": 509,
+        "fits": true
+      },
+      {
+        "action": "poster",
+        "left": 521,
+        "right": 919,
+        "fits": true
+      },
+      {
+        "action": "video",
+        "left": 931,
+        "right": 1330,
+        "fits": true
+      }
+    ],
+    "sources": [
+      {
+        "style": "guofeng",
+        "disabled": false,
+        "label": "重新选择素材",
+        "selected": true,
+        "left": 101,
+        "right": 364
+      },
+      {
+        "style": "youth",
+        "disabled": false,
+        "label": "选作视频素材",
+        "selected": false,
+        "left": 414,
+        "right": 676
+      },
+      {
+        "style": "minimal",
+        "disabled": false,
+        "label": "选作视频素材",
+        "selected": false,
+        "left": 726,
+        "right": 989
+      }
+    ],
+    "videoPanel": {
+      "left": 1091,
+      "right": 1291,
+      "width": 200,
+      "height": 356,
+      "top": 2325
+    },
+    "reference": {
+      "hidden": false,
+      "complete": true,
+      "naturalWidth": 720,
+      "naturalHeight": 1280,
+      "src": "/api/video/reference?v=7478408780f58ad6"
+    },
+    "player": {
+      "hidden": true,
+      "src": ""
+    },
+    "status": "待生成",
+    "badge": "可生成",
+    "topDisabled": false,
+    "generateDisabled": false,
+    "downloadDisabled": true,
+    "promptMeta": "自动生成，可修改",
+    "issues": []
+  },
+  "1024": {
+    "viewport": [
+      1024,
+      768
+    ],
+    "documentOverflow": false,
+    "scrollWidth": 1024,
+    "actions": [
+      {
+        "action": "recognition",
+        "left": 50,
+        "right": 350,
+        "fits": true
+      },
+      {
+        "action": "poster",
+        "left": 362,
+        "right": 662,
+        "fits": true
+      },
+      {
+        "action": "video",
+        "left": 674,
+        "right": 974,
+        "fits": true
+      }
+    ],
+    "sources": [
+      {
+        "style": "guofeng",
+        "disabled": false,
+        "label": "重新选择素材",
+        "selected": true,
+        "left": 41,
+        "right": 322
+      },
+      {
+        "style": "youth",
+        "disabled": false,
+        "label": "选作视频素材",
+        "selected": false,
+        "left": 372,
+        "right": 652
+      },
+      {
+        "style": "minimal",
+        "disabled": false,
+        "label": "选作视频素材",
+        "selected": false,
+        "left": 702,
+        "right": 983
+      }
+    ],
+    "videoPanel": {
+      "left": 47,
+      "right": 247,
+      "width": 200,
+      "height": 356,
+      "top": 3288
+    },
+    "reference": {
+      "hidden": false,
+      "complete": true,
+      "naturalWidth": 720,
+      "naturalHeight": 1280,
+      "src": "/api/video/reference?v=7478408780f58ad6"
+    },
+    "player": {
+      "hidden": true,
+      "src": ""
+    },
+    "status": "待生成",
+    "badge": "可生成",
+    "topDisabled": false,
+    "generateDisabled": false,
+    "downloadDisabled": true,
+    "promptMeta": "自动生成，可修改",
+    "issues": []
+  },
+  "768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "documentOverflow": false,
+    "scrollWidth": 768,
+    "actions": [
+      {
+        "action": "recognition",
+        "left": 50,
+        "right": 718,
+        "fits": true
+      },
+      {
+        "action": "poster",
+        "left": 50,
+        "right": 718,
+        "fits": true
+      },
+      {
+        "action": "video",
+        "left": 50,
+        "right": 718,
+        "fits": true
+      }
+    ],
+    "sources": [
+      {
+        "style": "guofeng",
+        "disabled": false,
+        "label": "重新选择素材",
+        "selected": true,
+        "left": 41,
+        "right": 236
+      },
+      {
+        "style": "youth",
+        "disabled": false,
+        "label": "选作视频素材",
+        "selected": false,
+        "left": 286,
+        "right": 482
+      },
+      {
+        "style": "minimal",
+        "disabled": false,
+        "label": "选作视频素材",
+        "selected": false,
+        "left": 532,
+        "right": 727
+      }
+    ],
+    "videoPanel": {
+      "left": 47,
+      "right": 247,
+      "width": 200,
+      "height": 356,
+      "top": 4215
+    },
+    "reference": {
+      "hidden": false,
+      "complete": true,
+      "naturalWidth": 720,
+      "naturalHeight": 1280,
+      "src": "/api/video/reference?v=7478408780f58ad6"
+    },
+    "player": {
+      "hidden": true,
+      "src": ""
+    },
+    "status": "待生成",
+    "badge": "可生成",
+    "topDisabled": false,
+    "generateDisabled": false,
+    "downloadDisabled": true,
+    "promptMeta": "自动生成，可修改",
+    "issues": []
+  },
+  "390": {
+    "viewport": [
+      390,
+      844
+    ],
+    "documentOverflow": false,
+    "scrollWidth": 390,
+    "actions": [
+      {
+        "action": "recognition",
+        "left": 34,
+        "right": 356,
+        "fits": true
+      },
+      {
+        "action": "poster",
+        "left": 34,
+        "right": 356,
+        "fits": true
+      },
+      {
+        "action": "video",
+        "left": 34,
+        "right": 356,
+        "fits": true
+      }
+    ],
+    "sources": [
+      {
+        "style": "guofeng",
+        "disabled": false,
+        "label": "重新选择素材",
+        "selected": true,
+        "left": 155,
+        "right": 359
+      },
+      {
+        "style": "youth",
+        "disabled": false,
+        "label": "选作视频素材",
+        "selected": false,
+        "left": 155,
+        "right": 359
+      },
+      {
+        "style": "minimal",
+        "disabled": false,
+        "label": "选作视频素材",
+        "selected": false,
+        "left": 155,
+        "right": 359
+      }
+    ],
+    "videoPanel": {
+      "left": 95,
+      "right": 295,
+      "width": 200,
+      "height": 356,
+      "top": 5440
+    },
+    "reference": {
+      "hidden": false,
+      "complete": true,
+      "naturalWidth": 720,
+      "naturalHeight": 1280,
+      "src": "/api/video/reference?v=7478408780f58ad6"
+    },
+    "player": {
+      "hidden": true,
+      "src": ""
+    },
+    "status": "待生成",
+    "badge": "可生成",
+    "topDisabled": false,
+    "generateDisabled": false,
+    "downloadDisabled": true,
+    "promptMeta": "自动生成，可修改",
+    "issues": []
+  }
+}

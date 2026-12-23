@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI创意坊——多模态内容生成工作台：上传产品图片，使用 DeepSeek 多模态模型识别产品信息与宣传初稿，确认统一产品数据；由后端调用硅基流动 Kolors 生成三款产品宣传海报底图，在服务端完成中文分层排版，并选择海报底图调用 MiniMax-H3 生成产品展示短视频。">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>AI创意坊——多模态内容生成工作台</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 4.8c1.05 7.9 6.5 13.35 14.4 14.4-7.9 1.05-13.35 6.5-14.4 14.4C14.95 25.7 9.5 20.25 1.6 19.2 9.5 18.15 14.95 12.7 16 4.8Z" fill="currentColor"/>
+            <circle cx="25.5" cy="6.6" r="2.2" fill="currentColor" opacity=".58"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <h1>AI创意坊<span class="title-dash" aria-hidden="true">——</span><span class="title-sub">多模态内容生成工作台</span></h1>
+          <p>产品图 · 宣传文案 · 中文海报与短视频</p>
+        </div>
+      </div>
+      <div class="header-meta" aria-label="当前版本状态">
+        <span class="status-pill status-pill--pending" id="modelStatusPill" title="正在检查本机 DSH 识别服务。">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="modelStatusText">正在检查识别服务</span>
+        </span>
+        <span class="version-chip">工作台 v0.6</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="workspace">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span>CREATIVE WORKBENCH</p>
+        <h2 id="hero-title">把产品素材，变成一套完整的内容。</h2>
+        <p class="hero-lead">上传产品图片，使用当前 DSH 配置的 DeepSeek 多模态模型识别产品信息并生成宣传初稿；核对确认后，由后端调用硅基流动 Kolors 生成三款产品海报底图，并在服务端用项目内置中文字体完成标题、宣传语和辅助文字的分层排版；选择一款海报的原始底图，还可调用 MiniMax-H3 生成产品展示短视频。产品资料与结果均保存在本机。</p>
+      </div>
+      <ol class="flow" aria-label="创作流程">
+        <li class="flow-item">
+          <span class="flow-num">01</span>
+          <span class="flow-text"><strong>产品素材</strong><small>上传图片 · 填写信息</small></span>
+        </li>
+        <li class="flow-item">
+          <span class="flow-num">02</span>
+          <span class="flow-text"><strong>宣传内容</strong><small>标题 · 宣传语 · 受众</small></span>
+        </li>
+        <li class="flow-item">
+          <span class="flow-num">03</span>
+          <span class="flow-text"><strong>创意生成</strong><small>海报排版 · 宣传视频</small></span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="work-section" id="materials" aria-labelledby="materials-title">
+      <header class="section-heading">
+        <div class="section-heading__main">
+          <span class="section-index" aria-hidden="true">01</span>
+          <div>
+            <h2 id="materials-title">产品素材</h2>
+            <p>上传清晰的产品图片后点击“识别产品信息”。逐项核对“需确认”字段，补全必要信息，再点击“确认产品信息”锁定统一产品数据。</p>
+          </div>
+        </div>
+        <span class="section-note">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8 14 5v6l-6 3.2L2 11V5l6-3.2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M2.4 5.2 8 8.3l5.6-3.1M8 8.3v5.7" stroke="currentColor" stroke-width="1.2"/></svg>
+          图片与产品数据保存在本机工作台
+        </span>
+      </header>
+
+      <div class="material-grid">
+        <article class="card upload-card" aria-labelledby="upload-title">
+          <header class="card-heading">
+            <div>
+              <p class="card-kicker">PRODUCT IMAGE</p>
+              <h3 id="upload-title">产品图片</h3>
+            </div>
+            <span class="pill pill--neutral" id="imageStatus" aria-live="polite">未上传</span>
+          </header>
+
+          <div class="upload-area" id="uploadArea">
+            <input type="file" id="imageInput" hidden accept="image/jpeg,image/png,image/webp" aria-label="选择产品图片">
+
+            <button type="button" class="dropzone" id="uploadTrigger">
+              <span class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V5m0 0L7.5 9.5M12 5l4.5 4.5M5 15.5v2.2A2.3 2.3 0 0 0 7.3 20h9.4a2.3 2.3 0 0 0 2.3-2.3v-2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="dropzone-title">选择产品图片</span>
+              <span class="dropzone-copy">点击选择，或将图片拖拽到此处</span>
+              <span class="dropzone-formats">JPG / PNG / WebP · 最大 10 MB</span>
+            </button>
+
+            <div class="preview-pane" id="previewPane" hidden>
+              <img id="imagePreview" alt="产品图片预览">
+              <span class="preview-tag">本地预览</span>
+            </div>
+
+            <div class="preview-meta" id="previewMeta" hidden>
+              <div class="file-info">
+                <span class="file-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="8.7" cy="9.7" r="1.4" fill="currentColor"/><path d="m4.5 17 4.3-3.8 3.2 2.7 2.8-2.3 4.7 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div class="file-info__text">
+                  <p id="imageName"></p>
+                  <span id="imageInfo"></span>
+                </div>
+              </div>
+              <div class="preview-actions">
+                <button type="button" class="mini-button mini-button--primary" id="reuploadButton">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 3v2.5h-2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  重新上传
+                </button>
+                <button type="button" class="mini-button" id="removeImageButton">移除</button>
+              </div>
+            </div>
+
+            <p class="upload-error" id="uploadError" role="alert" hidden></p>
+
+            <div class="upload-samples" id="uploadSamples">
+              <span>手边没有合适图片？</span>
+              <button type="button" class="text-button" id="sampleButton">使用示例图</button>
+            </div>
+          </div>
+
+          <p class="upload-footnote">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.2v3.4M8 5.1v.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            建议使用主体清晰、背景简洁的产品图；图片和数据会保存在本机工作台，点击识别时会发送给当前 DSH 模型。
+          </p>
+        </article>
+
+        <article class="card product-card" aria-labelledby="product-title">
+          <header class="card-heading">
+            <div>
+              <p class="card-kicker">PRODUCT DETAILS</p>
+              <h3 id="product-title">产品信息</h3>
+            </div>
+            <span class="pill pill--neutral" id="recognitionStatus" aria-live="polite">未识别</span>
+          </header>
+
+          <div class="inline-notice" id="recognitionNotice" role="status" hidden>
+            <svg class="inline-notice__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v4.5M10 6.2v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div class="inline-notice__body">
+              <strong id="recognitionNoticeTitle">识别产品信息</strong>
+              <p id="recognitionNoticeText">上传产品图片后，点击“识别产品信息”即可调用 DeepSeek 多模态模型。</p>
+            </div>
+          </div>
+
+          <form id="productForm" class="field-grid" novalidate>
+            <div class="field" data-product-field="name">
+              <div class="field-label-row">
+                <label for="product-name">产品名称</label>
+                <button type="button" class="field-flag" data-review-flag="name" title="模型对该字段的识别结果不确定；点击确认当前值，或直接修改字段" aria-label="确认产品名称" hidden>需确认</button>
+              </div>
+              <input type="text" id="product-name" name="productName" maxlength="40" autocomplete="off" placeholder="例如：青花缠枝莲纹品茗杯">
+            </div>
+            <div class="field" data-product-field="category">
+              <div class="field-label-row">
+                <label for="product-category">产品类别</label>
+                <button type="button" class="field-flag" data-review-flag="category" title="模型对该字段的识别结果不确定；点击确认当前值，或直接修改字段" aria-label="确认产品类别" hidden>需确认</button>
+              </div>
+              <input type="text" id="product-category" name="productCategory" maxlength="30" autocomplete="off" placeholder="例如：陶瓷茶具" list="categorySuggestions">
+              <datalist id="categorySuggestions">
+                <option value="陶瓷茶具"></option>
+                <option value="美妆护肤"></option>
+                <option value="食品饮料"></option>
+                <option value="服饰配饰"></option>
+                <option value="数码家电"></option>
+                <option value="家居日用"></option>
+                <option value="文创礼品"></option>
+              </datalist>
+            </div>
+            <div class="field field--full">
+              <div class="field-label-row">
+                <label for="product-appearance">外观特征</label>
+                <button type="button" class="field-flag" data-review-flag="appearance" title="模型对该字段的识别结果不确定；点击确认当前值，或直接修改字段" aria-label="确认外观特征" hidden>需确认</button>
+              </div>
+              <textarea id="product-appearance" name="productAppearance" rows="2" maxlength="200" placeholder="例如：白瓷胎体，敞口深腹，圈足，外壁绘青花缠枝莲纹"></textarea>
+            </div>
+            <div class="field" data-product-field="colors">
+              <div class="field-label-row">
+                <label for="product-colors">主要颜色</label>
+                <button type="button" class="field-flag" data-review-flag="colors" title="模型对该字段的识别结果不确定；点击确认当前值，或直接修改字段" aria-label="确认主要颜色" hidden>需确认</button>
+              </div>
+              <input type="text" id="product-colors" name="productColors" maxlength="40" autocomplete="off" placeholder="例如：青花蓝、釉白">
+            </div>
+            <div class="field" data-product-field="culture">
+              <div class="field-label-row">
+                <label for="product-culture">文化元素</label>
+                <button type="button" class="field-flag" data-review-flag="culture" title="模型对该字段的识别结果不确定；点击确认当前值，或直接修改字段" aria-label="确认文化元素" hidden>需确认</button>
+              </div>
+              <input type="text" id="product-culture" name="productCulture" maxlength="80" autocomplete="off" placeholder="例如：青花瓷烧制技艺、缠枝莲纹">
+            </div>
+            <div class="field field--full">
+              <div class="field-label-row">
+                <label for="product-selling-points">产品卖点</label>
+                <button type="button" class="field-flag" data-review-flag="sellingPoints" title="模型对该字段的识别结果不确定；点击确认当前值，或直接修改字段" aria-label="确认产品卖点" hidden>需确认</button>
+              </div>
+              <textarea id="product-selling-points" name="productSellingPoints" rows="2" maxlength="160" placeholder="例如：釉面温润，纹饰细腻，适合日常品茗与礼赠"></textarea>
+            </div>
+          </form>
+
+          <div class="product-confirm">
+            <p class="product-confirm__hint">六项产品信息都是确认前的必要信息；请补全内容并处理所有“需确认”标记，确认后生成统一产品数据。</p>
+            <button type="button" class="confirm-button" id="confirmProductButton">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.4 10.4 3.5 3.5 7.7-7.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="confirmProductButtonText">确认产品信息</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="work-section" id="promo-content" aria-labelledby="promo-section-title">
+      <header class="section-heading">
+        <div class="section-heading__main">
+          <span class="section-index" aria-hidden="true">02</span>
+          <div>
+            <h2 id="promo-section-title">宣传内容</h2>
+            <p>标题、宣传语、目标受众和其他补充信息均可编辑。识别完成后会基于产品信息生成初稿，供进一步校对。</p>
+          </div>
+        </div>
+      </header>
+
+      <article class="card promo-card" aria-label="宣传内容编辑">
+        <header class="card-heading">
+          <div>
+            <p class="card-kicker">PROMO COPY</p>
+            <h3 id="promo-card-title">宣传文案</h3>
+          </div>
+          <div class="promo-tools">
+            <span class="pill pill--neutral" id="promoStatus" aria-live="polite">未生成</span>
+            <button type="button" class="mini-button mini-button--primary" id="generatePromoButton" disabled title="请先上传图片并识别产品信息，或先填写产品信息">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.4c.45 3.3 2.4 5.25 5.7 5.7-3.3.45-5.25 2.4-5.7 5.7-.45-3.3-2.4-5.25-5.7-5.7 3.3-.45 5.25-2.4 5.7-5.7Z" fill="currentColor"/><circle cx="15.2" cy="3.8" r="1.25" fill="currentColor" opacity=".55"/></svg>
+              <span id="generatePromoButtonText">生成宣传初稿</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="inline-notice" id="promoNotice" role="status" hidden>
+          <svg class="inline-notice__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v4.5M10 6.2v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div class="inline-notice__body">
+            <strong id="promoNoticeTitle">宣传初稿</strong>
+            <p id="promoNoticeText">识别完成后会在此处生成宣传初稿，也可以点击“生成宣传初稿”进行生成。</p>
+          </div>
+        </div>
+
+        <div class="promo-grid">
+          <div class="field">
+            <label for="promo-title">宣传标题</label>
+            <input type="text" id="promo-title" name="promoTitle" maxlength="40" autocomplete="off" placeholder="例如：一盏青花，慢品东方">
+          </div>
+          <div class="field">
+            <label for="promo-slogan">宣传语</label>
+            <textarea id="promo-slogan" name="promoSlogan" rows="2" maxlength="100" placeholder="例如：把千年的蓝，留在掌心"></textarea>
+          </div>
+          <div class="field">
+            <label for="promo-audience">目标受众</label>
+            <input type="text" id="promo-audience" name="promoAudience" maxlength="60" autocomplete="off" placeholder="例如：喜爱东方美学与茶文化的中青年消费者">
+          </div>
+          <div class="field field--full">
+            <label for="promo-extra">其他宣传补充信息</label>
+            <textarea id="promo-extra" name="promoExtra" rows="2" maxlength="200" placeholder="例如：适合茶席、礼赠等场景传播；语气清雅克制，避免使用未经确认的工艺、产地或功效表述"></textarea>
+          </div>
+        </div>
+        <p class="promo-footnote">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m11.2 2.6 2.2 2.2-7.6 7.6-2.9.7.7-2.9 7.6-7.6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="m9.6 4.2 2.2 2.2" stroke="currentColor" stroke-width="1.2"/></svg>
+          四个宣传字段会随编辑自动保存；点击“生成宣传初稿”会依据当前产品信息覆盖现有文案。
+        </p>
+      </article>
+    </section>
+
+    <section class="data-panel card" id="product-data" aria-labelledby="data-panel-title">
+      <header class="data-panel__head">
+        <div>
+          <p class="card-kicker">PRODUCT DATA</p>
+          <h2 id="data-panel-title">数据管理</h2>
+          <p>原始识别结果、当前产品资料、用户确认后的产品信息和统一产品数据分别保存；已确认产品信息与保存的产品图片会作为三款海报底图的依据，统一产品数据保留供后续步骤与视频使用。</p>
+        </div>
+        <div class="data-panel__save">
+          <span class="pill pill--neutral" id="saveStatePill" aria-live="polite">尚未保存</span>
+          <button type="button" class="text-button" id="retrySaveButton" hidden>重试保存</button>
+        </div>
+      </header>
+
+      <div class="data-grid">
+        <div class="data-item">
+          <span class="data-label">原始识别结果</span>
+          <strong id="originalRecognitionStatus">尚未生成</strong>
+          <small id="originalRecognitionMeta">原样保留，不随编辑改变</small>
+        </div>
+        <div class="data-item">
+          <span class="data-label">当前产品资料</span>
+          <strong id="currentDataStatus">尚未保存</strong>
+          <small id="saveStateText">修改会自动保存到本机</small>
+        </div>
+        <div class="data-item">
+          <span class="data-label">已确认产品信息</span>
+          <strong id="confirmedProductStatus">待确认</strong>
+          <small id="confirmedProductMeta">通过“确认产品信息”生成</small>
+        </div>
+        <div class="data-item">
+          <span class="data-label">统一产品数据</span>
+          <strong id="unifiedDataStatus">未生成</strong>
+          <small id="unifiedDataMeta">供后续步骤与视频生成使用</small>
+        </div>
+      </div>
+
+      <details class="data-preview" id="dataPreviewDetails">
+        <summary>查看当前产品数据快照</summary>
+        <pre id="productDataPreview" tabindex="0">尚无产品数据。</pre>
+      </details>
+    </section>
+
+    <section class="action-bar" aria-labelledby="actions-title">
+      <div class="action-bar__head">
+        <div>
+          <p class="action-kicker">GENERATE</p>
+          <h2 id="actions-title">生成控制</h2>
+          <p>识别与宣传初稿由当前 DSH 配置的 DeepSeek 多模态模型生成；三款海报底图由后端直接调用硅基流动 Kwai-Kolors/Kolors 生成；底图可排版并下载成品，也可选作素材调用 MiniMax-H3 生成宣传视频。</p>
+        </div>
+        <span class="action-bar__tag" id="actionBarTag">识别服务检查中</span>
+      </div>
+      <div class="action-buttons">
+        <button type="button" class="action-button action-button--quiet" data-action="recognition" aria-describedby="action-hint">
+          <span class="action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 8.4c.5 2.2 1.8 3.4 4 3.9-2.2.5-3.5 1.8-4 4-.5-2.2-1.8-3.5-4-4 2.2-.5 3.5-1.7 4-3.9Z" fill="currentColor"/></svg>
+          </span>
+          <span class="action-text">
+            <strong>识别产品信息</strong>
+            <small>识图 · 填字段 · 写初稿</small>
+          </span>
+          <span class="action-badge action-badge--checking" id="recognitionBadge" aria-live="polite">检查中</span>
+        </button>
+
+        <button type="button" class="action-button action-button--primary" id="posterActionButton" data-action="poster" aria-describedby="action-hint">
+          <span class="action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="8.7" cy="9.3" r="1.4" fill="currentColor"/><path d="m5 16.8 4.2-3.8 3.1 2.6 2.8-2.3 4.1 3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="action-text">
+            <strong>生成海报底图</strong>
+            <small>Kolors · 依次生成三款底图</small>
+          </span>
+          <span class="action-badge action-badge--ready" id="posterActionBadge">已接入</span>
+        </button>
+
+        <button type="button" class="action-button action-button--quiet" id="videoActionButton" data-action="video" aria-describedby="action-hint">
+          <span class="action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="m10.2 9 4.8 3-4.8 3V9Z" fill="currentColor"/><path d="M7 19.8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span class="action-text">
+            <strong>生成宣传视频</strong>
+            <small>MiniMax-H3 · 5 秒 480p 9:16</small>
+          </span>
+          <span class="action-badge" id="videoActionBadge">待选素材</span>
+        </button>
+      </div>
+      <p class="action-hint" id="action-hint">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.2v3.4M8 5.1v.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        识别与宣传初稿由当前 DSH 配置的 DeepSeek 多模态模型完成；三款海报底图由后端调用硅基流动 Kolors 生成并依次保存，底图可添加中文文字并下载成品；宣传视频由后端调用 SiliconFlow MiniMax-H3 生成，成品自动保存到 outputs/videos。
+      </p>
+    </section>
+
+    <section class="work-section results-section" id="results" aria-labelledby="results-title">
+      <header class="section-heading">
+        <div class="section-heading__main">
+          <span class="section-index" aria-hidden="true">03</span>
+          <div>
+            <h2 id="results-title">创意生成区</h2>
+            <p>三款海报底图与文字成品在这里预览；保留 base_image，可生成 poster_image；点击“选作视频素材”后，先用原始底图适配 9:16 视频首帧，再生成并预览宣传短视频。</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="results-layout">
+        <div class="poster-group" aria-labelledby="poster-group-title">
+          <header class="group-heading">
+            <div>
+              <h3 id="poster-group-title">三款风格海报</h3>
+              <p>guofeng · youth · minimal · 3:4 竖版；保留 base_image，生成带中文文字的 poster_image；每张海报可选作右侧视频素材</p>
+            </div>
+            <span class="pill pill--neutral" id="posterStatus" aria-live="polite">尚未生成</span>
+          </header>
+
+          <div class="inline-notice" id="posterNotice" role="status" hidden>
+            <svg class="inline-notice__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v4.5M10 6.2v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div class="inline-notice__body">
+              <strong id="posterNoticeTitle">海报生成</strong>
+              <p id="posterNoticeText">请先确认产品信息并保留产品图片，再生成三款海报底图。</p>
+            </div>
+          </div>
+
+          <div class="poster-typeset-bar">
+            <div class="poster-typeset-copy">
+              <div class="poster-typeset-heading">
+                <strong>中文文字排版</strong>
+                <span class="pill pill--neutral" id="posterTypesetStatus" aria-live="polite">等待底图</span>
+              </div>
+              <p>使用已确认的宣传标题、宣传语与产品信息，按标题、宣传语、辅助文字分层排版；字体、字号、颜色与位置按当前风格预设控制，文字自动位于产品上方安全区，不遮挡产品主体；修改文案后请重新排版。</p>
+            </div>
+            <button type="button" class="mini-button mini-button--primary poster-typeset-button" id="posterTypesetButton" disabled title="请先生成三款海报底图">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3.5h10M8 3.5v9M6 12.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span id="posterTypesetButtonText">生成文字海报</span>
+            </button>
+          </div>
+
+          <details class="poster-typeset-settings" id="posterTypesetSettings" hidden>
+            <summary>查看字体 / 字号 / 颜色 / 位置设置</summary>
+            <div class="poster-typeset-settings__body" id="posterTypesetSettingsBody"></div>
+          </details>
+
+          <div class="poster-grid">
+            <article class="poster-card" data-poster-style="guofeng" aria-labelledby="poster-guofeng-title">
+              <header class="poster-card__head">
+                <div>
+                  <p class="poster-index">POSTER 01 · GUOFENG</p>
+                  <h4 id="poster-guofeng-title">国风典雅</h4>
+                </div>
+                <span class="style-chip">传统国风</span>
+              </header>
+              <div class="poster-stage" data-poster-stage="guofeng" role="group" aria-label="国风典雅风格海报底图预览">
+                <div class="stage-placeholder" data-poster-placeholder="guofeng">
+                  <span class="stage-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.4"/><circle cx="8.7" cy="9.3" r="1.4" fill="currentColor"/><path d="m5 16.8 4.2-3.8 3.1 2.6 2.8-2.3 4.1 3.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <p class="stage-title">待生成底图</p>
+                  <p class="stage-copy">生成后在此显示 3:4 / 960 × 1280 底图</p>
+                  <span class="stage-badge" data-poster-badge="guofeng">等待确认</span>
+                </div>
+                <img class="poster-generated-image" data-poster-image="guofeng" alt="国风典雅风格海报底图" loading="lazy" hidden>
+                <div class="poster-stage-loading" data-poster-loading="guofeng" hidden>
+                  <span class="poster-spinner" aria-hidden="true"></span>
+                  <span data-poster-loading-text="guofeng">生成中…</span>
+                </div>
+              </div>
+              <p class="poster-error" data-poster-error="guofeng" role="alert" hidden></p>
+              <footer class="poster-card__foot">
+                <p>传统纹样与留白，适合礼赠与收藏</p>
+                <div class="poster-card__actions">
+                  <button type="button" class="mini-button poster-regenerate-button" data-poster-regenerate="guofeng" disabled title="请先确认产品信息并保留产品图片">重新生成</button>
+                  <button type="button" class="download-button" data-poster-download="guofeng" disabled title="生成文字海报后可下载成品">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.2m0 0 2.8-2.8M8 9.7 5.2 6.9M3 12.7h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    下载海报
+                  </button>
+                </div>
+                <button type="button" class="poster-video-source-button" data-video-source="guofeng" disabled title="请先确认产品信息并生成该风格的底图">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.8" y="3.3" width="8.4" height="9.4" rx="1.6" stroke="currentColor" stroke-width="1.2"/><path d="m10.2 7 3.4-2v6l-3.4-2V7Z" fill="currentColor"/></svg>
+                  <span data-video-source-label="guofeng">选作视频素材</span>
+                </button>
+              </footer>
+            </article>
+
+            <article class="poster-card" data-poster-style="youth" aria-labelledby="poster-youth-title">
+              <header class="poster-card__head">
+                <div>
+                  <p class="poster-index">POSTER 02 · YOUTH</p>
+                  <h4 id="poster-youth-title">年轻潮流</h4>
+                </div>
+                <span class="style-chip">活力现代</span>
+              </header>
+              <div class="poster-stage" data-poster-stage="youth" role="group" aria-label="年轻潮流风格海报底图预览">
+                <div class="stage-placeholder" data-poster-placeholder="youth">
+                  <span class="stage-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.4"/><circle cx="8.7" cy="9.3" r="1.4" fill="currentColor"/><path d="m5 16.8 4.2-3.8 3.1 2.6 2.8-2.3 4.1 3.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <p class="stage-title">待生成底图</p>
+                  <p class="stage-copy">生成后在此显示 3:4 / 960 × 1280 底图</p>
+                  <span class="stage-badge" data-poster-badge="youth">等待确认</span>
+                </div>
+                <img class="poster-generated-image" data-poster-image="youth" alt="年轻潮流风格海报底图" loading="lazy" hidden>
+                <div class="poster-stage-loading" data-poster-loading="youth" hidden>
+                  <span class="poster-spinner" aria-hidden="true"></span>
+                  <span data-poster-loading-text="youth">生成中…</span>
+                </div>
+              </div>
+              <p class="poster-error" data-poster-error="youth" role="alert" hidden></p>
+              <footer class="poster-card__foot">
+                <p>高饱和配色与几何装饰，适合年轻社交传播</p>
+                <div class="poster-card__actions">
+                  <button type="button" class="mini-button poster-regenerate-button" data-poster-regenerate="youth" disabled title="请先确认产品信息并保留产品图片">重新生成</button>
+                  <button type="button" class="download-button" data-poster-download="youth" disabled title="生成文字海报后可下载成品">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.2m0 0 2.8-2.8M8 9.7 5.2 6.9M3 12.7h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    下载海报
+                  </button>
+                </div>
+                <button type="button" class="poster-video-source-button" data-video-source="youth" disabled title="请先确认产品信息并生成该风格的底图">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.8" y="3.3" width="8.4" height="9.4" rx="1.6" stroke="currentColor" stroke-width="1.2"/><path d="m10.2 7 3.4-2v6l-3.4-2V7Z" fill="currentColor"/></svg>
+                  <span data-video-source-label="youth">选作视频素材</span>
+                </button>
+              </footer>
+            </article>
+
+            <article class="poster-card" data-poster-style="minimal" aria-labelledby="poster-minimal-title">
+              <header class="poster-card__head">
+                <div>
+                  <p class="poster-index">POSTER 03 · MINIMAL</p>
+                  <h4 id="poster-minimal-title">极简高级</h4>
+                </div>
+                <span class="style-chip">克制留白</span>
+              </header>
+              <div class="poster-stage" data-poster-stage="minimal" role="group" aria-label="极简高级风格海报底图预览">
+                <div class="stage-placeholder" data-poster-placeholder="minimal">
+                  <span class="stage-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.4"/><circle cx="8.7" cy="9.3" r="1.4" fill="currentColor"/><path d="m5 16.8 4.2-3.8 3.1 2.6 2.8-2.3 4.1 3.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <p class="stage-title">待生成底图</p>
+                  <p class="stage-copy">生成后在此显示 3:4 / 960 × 1280 底图</p>
+                  <span class="stage-badge" data-poster-badge="minimal">等待确认</span>
+                </div>
+                <img class="poster-generated-image" data-poster-image="minimal" alt="极简高级风格海报底图" loading="lazy" hidden>
+                <div class="poster-stage-loading" data-poster-loading="minimal" hidden>
+                  <span class="poster-spinner" aria-hidden="true"></span>
+                  <span data-poster-loading-text="minimal">生成中…</span>
+                </div>
+              </div>
+              <p class="poster-error" data-poster-error="minimal" role="alert" hidden></p>
+              <footer class="poster-card__foot">
+                <p>大面积留白与柔光，突出产品质感</p>
+                <div class="poster-card__actions">
+                  <button type="button" class="mini-button poster-regenerate-button" data-poster-regenerate="minimal" disabled title="请先确认产品信息并保留产品图片">重新生成</button>
+                  <button type="button" class="download-button" data-poster-download="minimal" disabled title="生成文字海报后可下载成品">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.2m0 0 2.8-2.8M8 9.7 5.2 6.9M3 12.7h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    下载海报
+                  </button>
+                </div>
+                <button type="button" class="poster-video-source-button" data-video-source="minimal" disabled title="请先确认产品信息并生成该风格的底图">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.8" y="3.3" width="8.4" height="9.4" rx="1.6" stroke="currentColor" stroke-width="1.2"/><path d="m10.2 7 3.4-2v6l-3.4-2V7Z" fill="currentColor"/></svg>
+                  <span data-video-source-label="minimal">选作视频素材</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+
+        <aside class="video-group card" aria-labelledby="video-title">
+          <header class="card-heading">
+            <div>
+              <p class="card-kicker">PRODUCT VIDEO</p>
+              <h3 id="video-title">宣传视频</h3>
+            </div>
+            <span class="pill pill--neutral" id="videoStatus" aria-live="polite">待选素材</span>
+          </header>
+
+          <div class="inline-notice" id="videoNotice" role="status" hidden>
+            <svg class="inline-notice__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v4.5M10 6.2v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div class="inline-notice__body">
+              <strong id="videoNoticeTitle">视频生成</strong>
+              <p id="videoNoticeText">选择一款海报的原始底图作为视频首帧。</p>
+            </div>
+          </div>
+
+          <div class="video-stage" id="videoStage" role="group" aria-label="宣传视频区域">
+            <div class="video-placeholder" id="videoPlaceholder" role="img" aria-label="宣传视频播放位，尚未选择素材">
+              <span class="video-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="m9.5 7 7 5-7 5V7Z" fill="currentColor"/></svg>
+              </span>
+              <p class="stage-title" id="videoPlaceholderTitle">等待选择素材</p>
+              <p class="stage-copy" id="videoPlaceholderCopy">点击海报上的“选作视频素材”，使用原始底图作为视频首帧</p>
+              <span class="stage-badge" id="videoPlaceholderBadge">等待选择</span>
+            </div>
+            <img id="videoReferenceImage" class="video-reference-image" alt="视频首帧参考图" hidden>
+            <div class="video-reference-caption" id="videoReferenceCaption" hidden>
+              <span>视频首帧参考</span>
+              <strong id="videoReferenceName">国风典雅</strong>
+            </div>
+            <video id="resultVideo" class="video-player" controls playsinline preload="metadata" hidden aria-label="产品宣传视频"></video>
+            <div class="video-loading" id="videoLoading" hidden>
+              <span class="video-spinner" aria-hidden="true"></span>
+              <span id="videoLoadingText">排队中…</span>
+            </div>
+          </div>
+
+          <div class="video-side">
+            <div class="video-meta-row">
+              <div class="video-meta-row__source">
+                <span class="video-meta-label">首帧素材</span>
+                <strong id="videoSourceSummary">尚未选择素材</strong>
+              </div>
+              <span class="video-format-summary" id="videoFormatSummary">MiniMax-H3 · 5 秒 · 480p · 9:16</span>
+            </div>
+
+            <div class="video-prompt-field">
+              <div class="video-prompt-head">
+                <label for="videoPrompt">视频提示词</label>
+                <small id="videoPromptMeta">选择素材后自动生成，可修改</small>
+              </div>
+              <textarea id="videoPrompt" rows="5" maxlength="2000" disabled placeholder="选择视频素材后，将根据产品信息与海报风格自动生成提示词"></textarea>
+            </div>
+
+            <button type="button" class="mini-button mini-button--primary video-generate-button" id="videoGenerateButton" disabled title="请先选择视频素材">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m5.5 3.8 6.2 4.2-6.2 4.2V3.8Z" fill="currentColor"/></svg>
+              <span id="videoGenerateButtonText">生成宣传视频</span>
+            </button>
+
+            <div class="video-foot">
+              <p><strong id="videoOutputTitle">9:16 竖版</strong><span id="videoOutputMeta">生成后自动保存到 outputs/videos</span></p>
+              <button type="button" class="download-button download-button--wide" id="videoDownload" disabled title="生成视频后可下载">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.2m0 0 2.8-2.8M8 9.7 5.2 6.9M3 12.7h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                下载视频
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <p><strong>AI创意坊</strong> · 多模态内容生成工作台</p>
+      <p>本地工作台 v0.6 · DeepSeek 识别、宣传初稿、SiliconFlow Kolors 三款海报底图、中文文字排版与 MiniMax-H3 宣传视频已接入</p>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript-banner">此工作台需要启用 JavaScript 才能上传图片、编辑字段并响应操作按钮。</div>
+  </noscript>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

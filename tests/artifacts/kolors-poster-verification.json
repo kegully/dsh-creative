@@ -1,0 +1,217 @@
+{
+  "verifiedAt": "2026-12-20T04:36:44.050Z",
+  "app": {
+    "url": "http://127.0.0.1:8000/",
+    "version": "0.4.0",
+    "uiVersion": "工作台 v0.4"
+  },
+  "provider": {
+    "name": "SiliconFlow",
+    "endpoint": "https://api.siliconflow.cn/v1/images/generations",
+    "model": "Kwai-Kolors/Kolors",
+    "image_size": "960x1280",
+    "num_inference_steps": 30,
+    "guidance_scale": 9.0,
+    "rate_limit": {
+      "used_today": 9,
+      "remaining_today": 391,
+      "requests_last_minute": 0,
+      "max_per_minute": 2,
+      "max_per_day": 400,
+      "date": "2026-12-20"
+    },
+    "api_key_configured": true,
+    "reference_image": "后端从本机已保存的产品图片 .runtime/product-image.bin 读取并编码为 Base64 data URL，随 images 参数发送；不在前端暴露，也不写入本报告。",
+    "note": "未显式关闭平台默认水印；请求未携带 X-Enable-Watermark 头。"
+  },
+  "product": {
+    "confirmedProductName": "青花缠枝莲纹品茗杯",
+    "image": {
+      "name": "4.1产品图片.jpg",
+      "mediaType": "image/jpeg",
+      "width": 790,
+      "height": 790,
+      "bytes": 42779,
+      "id": "72847acf24ac4bf08d3ed2a2f9e282e5"
+    },
+    "confirmation": "已在本次验证前使用已上传图片和识别数据确认产品信息，补填产品名称为“青花缠枝莲纹品茗杯”；确认快照已保存到本机。"
+  },
+  "styles": {
+    "guofeng": {
+      "name": "国风典雅",
+      "status": "ready",
+      "providerStatus": 200,
+      "seed": 887117251,
+      "startedAt": "2026-12-20T04:34:30.100Z",
+      "finishedAt": "2026-12-20T04:34:36.231Z",
+      "durationMs": 6131,
+      "timings": {
+        "inference": 4.772
+      },
+      "traceId": "ti_zuww51e73ewvgvvzxw",
+      "requestParameters": {
+        "model": "Kwai-Kolors/Kolors",
+        "prompt": "竖版 3:4 产品宣传海报摄影级无字底图，只生成一张完整画面。\n【产品事实】参考图中的同一件产品，必须以此为主要依据；不要编造不存在的品牌、产地、历史、工艺、认证或功效。名称：青花缠枝莲纹品茗杯；主要颜色：白色、蓝色；核心外观：一只敞口、深腹、圈足的小杯，杯壁外撇，口沿较薄，底部有白色圈足。杯身白底，外壁绘有蓝色缠枝花卉纹样，可见多朵花及卷曲枝叶，纹样环绕杯身。表面呈光滑釉面观感。\n【本款风格】国风典雅，宋代茶室静物摄影，东方美学，温润含蓄，有收藏感。Song-dynasty Chinese tea room still life, elegant, warm window light.\n【背景】宋代风格茶室：深色木格栅窗、淡墨山水屏风、米色宣纸墙、深胡桃木茶台。不要沿用参考图的浅色墙面和原木桩。\n【产品占比与位置】产品居中偏下，占画面约 30%，完整呈现，周围保留茶室空间。\n【装饰】左侧一枝白梅插入青瓷小瓶，右侧一把半合折扇、暗红印章，台面少量散茶；装饰位于背景层，不遮挡产品。\n【光线方向】柔和暖光从左上方木窗照入，温润轮廓光，低对比，暖金与墨绿色调，胶片质感。\n\n【参考图规则】只保留参考图中的同一件产品主体，器型、结构、比例、纹样、颜色和材质须与参考图一致；背景按上方风格完全重做，不照搬原图中的桌面、墙面、木桩或枝条。不要改变产品形状、替换产品或添加不存在的品牌、产地、历史、工艺、认证或功效。\n【文字要求】不要出现任何可读文字、标题、文案、价格、品牌标志、logo、边框或排版。",
+        "negative_prompt": "文字, 汉字, 字母, 数字, 品牌标志, logo, 价格标签, 包装文字, 海报标题, 排版, 边框, 低质量, 模糊, 过曝, 欠曝, 变形, 扭曲, 产品比例失调, 多余产品, 重复主体, 产品残缺, 不完整产品, 产品材质改变, 产品颜色改变, 产品纹样改变, 产品器型改变, 产品变成其他器物, 产品被替换, 现代霓虹灯, 赛博朋克, 塑料质感, 涂鸦, 极端高饱和撞色, 潮流贴纸, 极简白棚, 空白背景",
+        "image_size": "960x1280",
+        "num_inference_steps": 30,
+        "guidance_scale": 9.0,
+        "images": [
+          {
+            "url": "data:image/jpeg;base64,<参考图已作为 Base64 data URL 随请求发送；42779 字节>"
+          }
+        ]
+      },
+      "referenceImageSummary": {
+        "source": "uploaded_product_image",
+        "media_type": "image/jpeg",
+        "width": 790,
+        "height": 790,
+        "bytes": 42779,
+        "image_id": "72847acf24ac4bf08d3ed2a2f9e282e5"
+      },
+      "saved": {
+        "runtimePath": "D:\\deepseek harness\\projects\\P04-creative\\.runtime\\posters\\guofeng-base.png",
+        "runtimeRelativePath": ".runtime/posters/guofeng-base.png",
+        "artifactCopy": "D:\\deepseek harness\\projects\\P04-creative\\tests\\artifacts\\poster-guofeng-base.png",
+        "artifactId": "poster-guofeng-base.png",
+        "mediaType": "image/png",
+        "width": 960,
+        "height": 1280,
+        "bytes": 1608791,
+        "sha256": "36252de3396aad85d6c4be72e336955f2b0ca97021e92c66b4d84502642e8c23",
+        "savedAt": "2026-12-20T04:34:36.231Z"
+      },
+      "posterImage": null,
+      "posterImageIsNull": true
+    },
+    "youth": {
+      "name": "年轻潮流",
+      "status": "ready",
+      "providerStatus": 200,
+      "seed": 1717025555,
+      "startedAt": "2026-12-20T04:34:36.240Z",
+      "finishedAt": "2026-12-20T04:34:42.191Z",
+      "durationMs": 5952,
+      "timings": {
+        "inference": 4.411
+      },
+      "traceId": "ti_ha7wgyzdjha5wnpga8",
+      "requestParameters": {
+        "model": "Kwai-Kolors/Kolors",
+        "prompt": "竖版 3:4 产品宣传海报摄影级无字底图，只生成一张完整画面。\n【产品事实】参考图中的同一件产品，必须以此为主要依据；不要编造不存在的品牌、产地、历史、工艺、认证或功效。名称：青花缠枝莲纹品茗杯；主要颜色：白色、蓝色；核心外观：一只敞口、深腹、圈足的小杯，杯壁外撇，口沿较薄，底部有白色圈足。杯身白底，外壁绘有蓝色缠枝花卉纹样，可见多朵花及卷曲枝叶，纹样环绕杯身。表面呈光滑釉面观感。\n【本款风格】年轻潮流，neo-pop 撞色摄影棚海报，活力、现代、高饱和。Neo-pop color-block studio, vibrant youth culture, bold editorial.\n【背景】珊瑚橙与青蓝大色块拼接的几何摄影棚背景，棋盘格地台，透明亚克力台阶。必须彻底替换参考图背景，不要木桌、木桩、浅色墙面或枯枝。\n【产品占比与位置】产品偏右下，约占画面 50%，斜向动感构图，产品本身完整、稳固。\n【装饰】漂浮透明气泡、铬银色小球、几何纸片与黄蓝纸屑，位于画面边缘，不遮挡产品。\n【光线方向】硬朗彩色逆光从右下方打来，青色与橙色轮廓光，清晰投影，高光明快。\n\n【参考图规则】只保留参考图中的同一件产品主体，器型、结构、比例、纹样、颜色和材质须与参考图一致；背景按上方风格完全重做，不照搬原图中的桌面、墙面、木桩或枝条。不要改变产品形状、替换产品或添加不存在的品牌、产地、历史、工艺、认证或功效。\n【文字要求】不要出现任何可读文字、标题、文案、价格、品牌标志、logo、边框或排版。",
+        "negative_prompt": "文字, 汉字, 字母, 数字, 品牌标志, logo, 价格标签, 包装文字, 海报标题, 排版, 边框, 低质量, 模糊, 过曝, 欠曝, 变形, 扭曲, 产品比例失调, 多余产品, 重复主体, 产品残缺, 不完整产品, 产品材质改变, 产品颜色改变, 产品纹样改变, 产品器型改变, 产品变成其他器物, 产品被替换, 木桌, 木桩, 原木底座, 米色墙面, 浅灰背景, 枯枝, 花枝, 古典家具, 水墨画, 低饱和, 昏暗, 做旧, 传统书法",
+        "image_size": "960x1280",
+        "num_inference_steps": 30,
+        "guidance_scale": 9.0,
+        "images": [
+          {
+            "url": "data:image/jpeg;base64,<参考图已作为 Base64 data URL 随请求发送；42779 字节>"
+          }
+        ]
+      },
+      "referenceImageSummary": {
+        "source": "uploaded_product_image",
+        "media_type": "image/jpeg",
+        "width": 790,
+        "height": 790,
+        "bytes": 42779,
+        "image_id": "72847acf24ac4bf08d3ed2a2f9e282e5"
+      },
+      "saved": {
+        "runtimePath": "D:\\deepseek harness\\projects\\P04-creative\\.runtime\\posters\\youth-base.png",
+        "runtimeRelativePath": ".runtime/posters/youth-base.png",
+        "artifactCopy": "D:\\deepseek harness\\projects\\P04-creative\\tests\\artifacts\\poster-youth-base.png",
+        "artifactId": "poster-youth-base.png",
+        "mediaType": "image/png",
+        "width": 960,
+        "height": 1280,
+        "bytes": 1354064,
+        "sha256": "31dc317d69f09949f192a57e1ac082d0c90fa20c3bf565f497c9ee6e52793284",
+        "savedAt": "2026-12-20T04:34:42.191Z"
+      },
+      "posterImage": null,
+      "posterImageIsNull": true
+    },
+    "minimal": {
+      "name": "极简高级",
+      "status": "ready",
+      "providerStatus": 200,
+      "seed": 1942356888,
+      "startedAt": "2026-12-20T04:34:42.205Z",
+      "finishedAt": "2026-12-20T04:35:37.372Z",
+      "durationMs": 55167,
+      "timings": {
+        "inference": 6.518
+      },
+      "traceId": "ti_lpeswowd55w0p7ustf",
+      "requestParameters": {
+        "model": "Kwai-Kolors/Kolors",
+        "prompt": "竖版 3:4 产品宣传海报摄影级无字底图，只生成一张完整画面。\n【产品事实】参考图中的同一件产品，必须以此为主要依据；不要编造不存在的品牌、产地、历史、工艺、认证或功效。名称：青花缠枝莲纹品茗杯；主要颜色：白色、蓝色；核心外观：一只敞口、深腹、圈足的小杯，杯壁外撇，口沿较薄，底部有白色圈足。杯身白底，外壁绘有蓝色缠枝花卉纹样，可见多朵花及卷曲枝叶，纹样环绕杯身。表面呈光滑釉面观感。\n【本款风格】极简高级，现代静物摄影，克制、纯净，强调材质与留白。Minimalist editorial still life, refined, lots of negative space.\n【背景】浅暖灰与米白无缝背景，极简圆拱阴影，低矮浅色石材圆台。必须替换原图背景，不要木桌、木桩、枯枝或额外道具。\n【产品占比与位置】产品端正居中偏下，约占画面 36%，四周大面积留白，柔和倒影。\n【装饰】无花枝、无字画、无折扇，只保留一条极细金属线在背景边缘。\n【光线方向】大面积柔光自右上方漫射，干净浅灰投影，中性偏暖。\n\n【参考图规则】只保留参考图中的同一件产品主体，器型、结构、比例、纹样、颜色和材质须与参考图一致；背景按上方风格完全重做，不照搬原图中的桌面、墙面、木桩或枝条。不要改变产品形状、替换产品或添加不存在的品牌、产地、历史、工艺、认证或功效。\n【文字要求】不要出现任何可读文字、标题、文案、价格、品牌标志、logo、边框或排版。",
+        "negative_prompt": "文字, 汉字, 字母, 数字, 品牌标志, logo, 价格标签, 包装文字, 海报标题, 排版, 边框, 低质量, 模糊, 过曝, 欠曝, 变形, 扭曲, 产品比例失调, 多余产品, 重复主体, 产品残缺, 不完整产品, 产品材质改变, 产品颜色改变, 产品纹样改变, 产品器型改变, 产品变成其他器物, 产品被替换, 木桌, 木桩, 枯枝, 花枝, 多余道具, 复杂花纹背景, 鲜艳撞色, 拥挤构图, 强烈霓虹光",
+        "image_size": "960x1280",
+        "num_inference_steps": 30,
+        "guidance_scale": 9.0,
+        "images": [
+          {
+            "url": "data:image/jpeg;base64,<参考图已作为 Base64 data URL 随请求发送；42779 字节>"
+          }
+        ]
+      },
+      "referenceImageSummary": {
+        "source": "uploaded_product_image",
+        "media_type": "image/jpeg",
+        "width": 790,
+        "height": 790,
+        "bytes": 42779,
+        "image_id": "72847acf24ac4bf08d3ed2a2f9e282e5"
+      },
+      "saved": {
+        "runtimePath": "D:\\deepseek harness\\projects\\P04-creative\\.runtime\\posters\\minimal-base.png",
+        "runtimeRelativePath": ".runtime/posters/minimal-base.png",
+        "artifactCopy": "D:\\deepseek harness\\projects\\P04-creative\\tests\\artifacts\\poster-minimal-base.png",
+        "artifactId": "poster-minimal-base.png",
+        "mediaType": "image/png",
+        "width": 960,
+        "height": 1280,
+        "bytes": 1502312,
+        "sha256": "26388871454e01472a79f5086b7a3064e196970de63805fc8b51a7336c3fa10e",
+        "savedAt": "2026-12-20T04:35:37.372Z"
+      },
+      "posterImage": null,
+      "posterImageIsNull": true
+    }
+  },
+  "uiEvidence": {
+    "fullPageScreenshot": "tests/artifacts/v04-posters-final-full-1440.png",
+    "resultsScreenshot": "tests/artifacts/v04-posters-final-1440.png",
+    "mobileScreenshot": "tests/artifacts/v04-posters-final-mobile-390.png",
+    "observedBatchProgress": [
+      {
+        "elapsedSeconds": 0.0,
+        "phase": "guofeng",
+        "actionButton": "生成中…"
+      },
+      {
+        "elapsedSeconds": 6.3,
+        "phase": "youth",
+        "actionButton": "生成中…"
+      },
+      {
+        "elapsedSeconds": 12.34,
+        "phase": "minimal",
+        "actionButton": "生成中…"
+      },
+      {
+        "elapsedSeconds": 67.48,
+        "phase": "complete",
+        "actionButton": "已生成"
+      }
+    ],
+    "allThreeImagesVisible": true,
+    "posterActionBadge": "已生成",
+    "posterStatus": "三款已生成",
+    "consoleIssueCount": 0,
+    "regenerateButtonsEnabled": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "ai-creative-workbench-bridge",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Local DSH bridge that lets the AI创意坊 workbench recognize product images and draft promotional copy with the current DSH-configured DeepSeek multimodal model.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  }
+}

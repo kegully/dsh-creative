@@ -1,0 +1,140 @@
+{
+  "startedAt": "2026-12-20T14:11:12+0800",
+  "busyUi": {
+    "fieldsEditable": false,
+    "textareasEditable": false,
+    "posterActionDisabled": true,
+    "typesetDisabled": true,
+    "typesetButton": "排版中…",
+    "typesetStatus": "排版中…",
+    "noticeTitle": "正在准备文字排版",
+    "noticeText": "正在读取产品信息与宣传文案，请稍候。",
+    "regenDisabled": true,
+    "downloadDisabled": true,
+    "activeLoading": [
+      {
+        "style": "guofeng",
+        "loadingHidden": true,
+        "loadingText": "生成底图中…"
+      },
+      {
+        "style": "youth",
+        "loadingHidden": true,
+        "loadingText": "生成底图中…"
+      },
+      {
+        "style": "minimal",
+        "loadingHidden": true,
+        "loadingText": "生成底图中…"
+      }
+    ],
+    "issues": []
+  },
+  "finalUi": {
+    "version": "工作台 v0.5",
+    "posterStatus": "三款已生成",
+    "posterBadge": "底图已生成",
+    "typesetStatus": "文字已生成",
+    "typesetButton": "重新排版文字",
+    "typesetDisabled": false,
+    "settingsHidden": false,
+    "settingsSummary": "查看字体 / 字号 / 颜色 / 位置设置",
+    "notice": [
+      "三款文字海报已生成",
+      "已保留 base_image，poster_image 可直接预览和下载；字体、字号、颜色与位置按当前风格预设。"
+    ],
+    "cards": [
+      {
+        "style": "guofeng",
+        "src": "/api/posters/image?style=guofeng&kind=poster&v=1797747075388",
+        "srcKind": "poster",
+        "downloadDisabled": false,
+        "alt": "国风典雅文字海报，960 × 1280"
+      },
+      {
+        "style": "youth",
+        "src": "/api/posters/image?style=youth&kind=poster&v=1797747077053",
+        "srcKind": "poster",
+        "downloadDisabled": false,
+        "alt": "年轻潮流文字海报，960 × 1280"
+      },
+      {
+        "style": "minimal",
+        "src": "/api/posters/image?style=minimal&kind=poster&v=1797747078405",
+        "srcKind": "poster",
+        "downloadDisabled": false,
+        "alt": "极简高级文字海报，960 × 1280"
+      }
+    ],
+    "fieldsEditable": true,
+    "issues": []
+  },
+  "downloads": {
+    "guofeng": {
+      "file": "guofeng-poster.png",
+      "bytes": 1247266,
+      "sha256": "bccf4ed1eb6f199377996f31a15a137161b1f951577d19c96539b9a4fa6eb517",
+      "matchesSource": true
+    },
+    "youth": {
+      "file": "youth-poster.png",
+      "bytes": 1146435,
+      "sha256": "acf50c8e516ce5c26a28aa3b215420a7737520a19f42519f2b60e1293a0209a2",
+      "matchesSource": true
+    },
+    "minimal": {
+      "file": "minimal-poster.png",
+      "bytes": 1401492,
+      "sha256": "f591044b57046a10ebf52907ac6b3171f704be593825d78c58688f28773674f4",
+      "matchesSource": true
+    }
+  },
+  "baseAfter": {
+    "guofeng": "555e9ace60eec7fc4ae49781338ac5490f294d2743ceaee285a0c41c0033f7d8",
+    "youth": "4d995ddcae51d384454aae3f7ae850f9867ffd8854766620edd314090aa65349",
+    "minimal": "7771bfc8d89d382c9c70489e002851f039155f1cc756010743d14c0011204beb"
+  },
+  "baseMtimeUnchanged": {
+    "guofeng": true,
+    "youth": true,
+    "minimal": true
+  },
+  "finishedAt": "2026-12-20T14:11:19+0800",
+  "ok": true,
+  "mobile": {
+    "viewport": 390,
+    "documentScrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflow": false,
+    "version": "工作台 v0.5",
+    "posterStatus": "三款已生成",
+    "typesetStatus": "文字已生成",
+    "typesetButton": "重新排版文字",
+    "typesetDisabled": false,
+    "settingsVisible": true,
+    "cards": [
+      {
+        "style": "guofeng",
+        "downloadDisabled": false,
+        "posterSrc": true
+      },
+      {
+        "style": "youth",
+        "downloadDisabled": false,
+        "posterSrc": true
+      },
+      {
+        "style": "minimal",
+        "downloadDisabled": false,
+        "posterSrc": true
+      }
+    ],
+    "issues": []
+  },
+  "screenshots": [
+    "v05-posters-typography-1440.png",
+    "v05-posters-typography-settings-1440.png",
+    "v05-posters-typography-full-1440.png",
+    "v05-posters-typography-mobile-390.png"
+  ]
+}

@@ -1,0 +1,5 @@
+# AI创意坊识别桥接：只在当前 DSH Host 中注册本地识别路由，
+# 使用 DSH 当前默认模型，不新增模型供应商。
+- insert:
+    - id: ai-creative-bridge
+      name: ai-creative-workbench-bridge

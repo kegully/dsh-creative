@@ -1,0 +1,25 @@
+{
+  "name": "@local/creative-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Configuration-only DSH bundle that connects the local AI creative workbench MCP server (creative) over stdio.",
+  "type": "module",
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  }
+}

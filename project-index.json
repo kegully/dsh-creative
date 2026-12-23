@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "project": "P04-creative",
+  "updatedAt": "2026-12-21T05:46:29.059Z",
+  "works": {
+    "P04-001": {
+      "id": "P04-001",
+      "title": "青花缠枝莲纹品茗杯",
+      "status": "completed",
+      "indexedAt": "2026-12-21T05:46:29.059Z",
+      "confirmedDraft": {
+        "confirmedAt": "2026-12-20T04:26:24.382Z",
+        "imageId": "72847acf24ac4bf08d3ed2a2f9e282e5",
+        "product": {
+          "name": "青花缠枝莲纹品茗杯",
+          "category": "陶瓷杯",
+          "appearance": "一只敞口、深腹、圈足的小杯，杯壁外撇，口沿较薄，底部有白色圈足。杯身白底，外壁绘有蓝色缠枝花卉纹样，可见多朵花及卷曲枝叶，纹样环绕杯身。表面呈光滑釉面观感。",
+          "colors": "白色、蓝色",
+          "culture": "杯身可见蓝色缠枝花卉纹样，呈青花式装饰特征。",
+          "sellingPoints": "白底蓝花配色清晰，缠枝花卉纹样环绕杯身；敞口深腹造型，带圈足。"
+        },
+        "promo": {
+          "title": "蓝花映清茶",
+          "slogan": "白底蓝花，缠枝环绕；敞口深腹，圈足小杯。",
+          "audience": "适合日常品茗、茶席搭配，以及喜爱青花装饰风格的人群。",
+          "extra": "可围绕白底蓝花、缠枝花卉纹样、敞口深腹与圈足等视觉特征展开传播，语气简洁雅致；建议搭配茶席、日常品饮场景。避免使用未经确认的产地、工艺、材质参数、功效或认证等表述。"
+        },
+        "unifiedGeneratedAt": "2026-12-21T05:46:21.496Z",
+        "source": {
+          "recognition": {
+            "provider": "deepseek-account",
+            "model": "deepseek-flash",
+            "recognizedAt": "2026-12-20T03:54:04.091Z"
+          },
+          "confirmedAt": "2026-12-20T04:26:24.382Z"
+        }
+      },
+      "styleBaseMap": {
+        "guofeng": {
+          "styleName": "国风典雅",
+          "baseImage": ".runtime/posters/guofeng-base.png",
+          "baseFile": "guofeng-base.png",
+          "baseSha256": "555e9ace60eec7fc4ae49781338ac5490f294d2743ceaee285a0c41c0033f7d8",
+          "posterImage": ".runtime/posters/guofeng-poster.png",
+          "posterFile": "guofeng-poster.png",
+          "posterSha256": "70f2af144ff255088fdfa0bebda5004d8727a8e5d642aeecd1a36a87665ed9c1"
+        },
+        "youth": {
+          "styleName": "年轻潮流",
+          "baseImage": ".runtime/posters/youth-base.png",
+          "baseFile": "youth-base.png",
+          "baseSha256": "4d995ddcae51d384454aae3f7ae850f9867ffd8854766620edd314090aa65349",
+          "posterImage": ".runtime/posters/youth-poster.png",
+          "posterFile": "youth-poster.png",
+          "posterSha256": "62afd4cd3d67955582f8e8b706920d62bbfe8b7e84e3387f0add9a629d1ce1d6"
+        },
+        "minimal": {
+          "styleName": "极简高级",
+          "baseImage": ".runtime/posters/minimal-base.png",
+          "baseFile": "minimal-base.png",
+          "baseSha256": "7771bfc8d89d382c9c70489e002851f039155f1cc756010743d14c0011204beb",
+          "posterImage": ".runtime/posters/minimal-poster.png",
+          "posterFile": "minimal-poster.png",
+          "posterSha256": "37479752fd1dab6eb5c2bd20109aad4cb98ad36382ca80e6cfadecb5cd925765"
+        }
+      },
+      "styles": {
+        "guofeng": {
+          "styleKey": "guofeng",
+          "styleName": "国风典雅",
+          "baseImage": {
+            "fileName": "guofeng-base.png",
+            "relativePath": ".runtime/posters/guofeng-base.png",
+            "exists": true,
+            "mediaType": "image/png",
+            "bytes": 1594729,
+            "sha256": "555e9ace60eec7fc4ae49781338ac5490f294d2743ceaee285a0c41c0033f7d8"
+          },
+          "posterImage": {
+            "fileName": "guofeng-poster.png",
+            "relativePath": ".runtime/posters/guofeng-poster.png",
+            "exists": true,
+            "mediaType": "image/png",
+            "bytes": 1238926,
+            "sha256": "70f2af144ff255088fdfa0bebda5004d8727a8e5d642aeecd1a36a87665ed9c1"
+          },
+          "baseImageHash": "555e9ace60eec7fc4ae49781338ac5490f294d2743ceaee285a0c41c0033f7d8",
+          "posterImageHash": "70f2af144ff255088fdfa0bebda5004d8727a8e5d642aeecd1a36a87665ed9c1",
+          "posterSavedAt": "2026-12-21T05:46:22.695Z",
+          "posterSourceBase": {
+            "file": "guofeng-base.png",
+            "relativePath": ".runtime/posters/guofeng-base.png",
+            "sha256": "555e9ace60eec7fc4ae49781338ac5490f294d2743ceaee285a0c41c0033f7d8"
+          },
+          "typesetStatus": "ready",
+          "typesetCopy": {
+            "title": "蓝花映清茶",
+            "slogan": "白底蓝花，缠枝环绕；敞口深腹，圈足小杯。",
+            "name": "青花缠枝莲纹品茗杯",
+            "category": "陶瓷杯",
+            "colors": "白色、蓝色"
+          }
+        },
+        "youth": {
+          "styleKey": "youth",
+          "styleName": "年轻潮流",
+          "baseImage": {
+            "fileName": "youth-base.png",
+            "relativePath": ".runtime/posters/youth-base.png",
+            "exists": true,
+            "mediaType": "image/png",
+            "bytes": 1324010,
+            "sha256": "4d995ddcae51d384454aae3f7ae850f9867ffd8854766620edd314090aa65349"
+          },
+          "posterImage": {
+            "fileName": "youth-poster.png",
+            "relativePath": ".runtime/posters/youth-poster.png",
+            "exists": true,
+            "mediaType": "image/png",
+            "bytes": 1142192,
+            "sha256": "62afd4cd3d67955582f8e8b706920d62bbfe8b7e84e3387f0add9a629d1ce1d6"
+          },
+          "baseImageHash": "4d995ddcae51d384454aae3f7ae850f9867ffd8854766620edd314090aa65349",
+          "posterImageHash": "62afd4cd3d67955582f8e8b706920d62bbfe8b7e84e3387f0add9a629d1ce1d6",
+          "posterSavedAt": "2026-12-21T02:31:35.872Z",
+          "posterSourceBase": {
+            "file": "youth-base.png",
+            "relativePath": ".runtime/posters/youth-base.png",
+            "sha256": "4d995ddcae51d384454aae3f7ae850f9867ffd8854766620edd314090aa65349"
+          },
+          "typesetStatus": "ready",
+          "typesetCopy": {
+            "title": "青花缠枝莲纹品茗杯",
+            "slogan": "白底蓝花，缠枝环绕；敞口深腹，圈足小杯。",
+            "name": "青花缠枝莲纹品茗杯",
+            "category": "陶瓷杯",
+            "colors": "白色、蓝色"
+          }
+        },
+        "minimal": {
+          "styleKey": "minimal",
+          "styleName": "极简高级",
+          "baseImage": {
+            "fileName": "minimal-base.png",
+            "relativePath": ".runtime/posters/minimal-base.png",
+            "exists": true,
+            "mediaType": "image/png",
+            "bytes": 1592613,
+            "sha256": "7771bfc8d89d382c9c70489e002851f039155f1cc756010743d14c0011204beb"
+          },
+          "posterImage": {
+            "fileName": "minimal-poster.png",
+            "relativePath": ".runtime/posters/minimal-poster.png",
+            "exists": true,
+            "mediaType": "image/png",
+            "bytes": 1399154,
+            "sha256": "37479752fd1dab6eb5c2bd20109aad4cb98ad36382ca80e6cfadecb5cd925765"
+          },
+          "baseImageHash": "7771bfc8d89d382c9c70489e002851f039155f1cc756010743d14c0011204beb",
+          "posterImageHash": "37479752fd1dab6eb5c2bd20109aad4cb98ad36382ca80e6cfadecb5cd925765",
+          "posterSavedAt": "2026-12-21T02:31:37.645Z",
+          "posterSourceBase": {
+            "file": "minimal-base.png",
+            "relativePath": ".runtime/posters/minimal-base.png",
+            "sha256": "7771bfc8d89d382c9c70489e002851f039155f1cc756010743d14c0011204beb"
+          },
+          "typesetStatus": "ready",
+          "typesetCopy": {
+            "title": "青花缠枝莲纹品茗杯",
+            "slogan": "白底蓝花，缠枝环绕；敞口深腹，圈足小杯。",
+            "name": "青花缠枝莲纹品茗杯",
+            "category": "陶瓷杯",
+            "colors": "白色、蓝色"
+          }
+        }
+      },
+      "posterCopyMatchesCurrentPromo": {
+        "guofeng": true,
+        "youth": false,
+        "minimal": false
+      },
+      "videos": [
+        {
+          "requestId": "eqrtw1n11cz0",
+          "style": "guofeng",
+          "styleName": "国风典雅",
+          "jobStatus": "succeeded",
+          "providerStatus": "Succeed",
+          "params": {
+            "model": "MiniMaxAI/MiniMax-H3",
+            "duration": 5,
+            "resolution": "480p",
+            "ratio": "9:16"
+          },
+          "output": {
+            "file": "guofeng-20261220-184517-eqrtw1n11cz0.mp4",
+            "relativePath": "outputs/videos/guofeng-20261220-184517-eqrtw1n11cz0.mp4",
+            "mediaType": "video/mp4",
+            "bytes": 811339,
+            "savedAt": "2026-12-20T10:45:17.083Z",
+            "sha256": "98c07d0525e51d847f1aff8f5a2f469c409541db07644bea905452ef22e2164b",
+            "sha256Verified": true
+          },
+          "sourceBaseImage": {
+            "file": "guofeng-base.png",
+            "relativePath": ".runtime/posters/guofeng-base.png",
+            "sha256": "555e9ace60eec7fc4ae49781338ac5490f294d2743ceaee285a0c41c0033f7d8"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "file": "guofeng-20261221T054043Z-b9e89722.png",
+          "relativePath": "outputs/posters/P04-001/guofeng-20261221T054043Z-b9e89722.png",
+          "bytes": 1238926,
+          "sha256": "70f2af144ff255088fdfa0bebda5004d8727a8e5d642aeecd1a36a87665ed9c1",
+          "manifest": "outputs/posters/P04-001/guofeng-20261221T054043Z-b9e89722.json"
+        },
+        {
+          "file": "guofeng-trial.png",
+          "relativePath": "outputs/posters/P04-001/guofeng-trial.png",
+          "bytes": 1244383,
+          "sha256": "a41ebcc7237464bf366845070eb2aacd99b2c1bdab23cb1ad1cdd03c6574b10d",
+          "manifest": "outputs/posters/P04-001/guofeng-trial.json"
+        }
+      ],
+      "runtimeSources": {
+        "productProfile": ".runtime/product-profile.json",
+        "posterState": ".runtime/posters/state.json",
+        "videoState": ".runtime/video/state.json",
+        "videoDirectory": "outputs/videos"
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Creative project tools",
+    "description": "Connects the local AI creative workbench MCP server (creative) to normal sessions: read registered projects, render titled poster previews, and check saved videos. Real video submission requires MCP elicitation; the server refuses to submit when the host cannot present the confirmation."
+  }
+}

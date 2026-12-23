@@ -1,0 +1,161 @@
+{
+  "checkedAt": "2026-12-20 17:59:38+0800",
+  "test": "isolated full-stack video UI test with mock provider",
+  "mockProvider": true,
+  "realProviderCallsMade": 0,
+  "syntheticTestVideo": {
+    "note": "testsrc 合成测试图案，不是产品视频，也不是 MiniMax-H3 真实结果",
+    "bytes": 14518,
+    "sha256": "83b6f60633d80ede90001ca58588de895cbfca3a7d9ff393b74ea19f90073f5e"
+  },
+  "browser": {
+    "Browser": "Edg/134.0.3124.51",
+    "Protocol-Version": "1.3",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0",
+    "V8-Version": "13.4.26.6",
+    "WebKit-Version": "537.36 (@10e0bb621722da8f1133fefb3a86b7b71bd83fbf)",
+    "webSocketDebuggerUrl": "ws://127.0.0.1:60796/devtools/browser/bf026552-c0cb-4f28-ae72-35dcc7449685"
+  },
+  "testServer": "http://127.0.0.1:60795/",
+  "isolatedRuntime": ".runtime\\video-ui-check-39172-bb7d804c",
+  "productionDataUntouched": true,
+  "productionDataBefore": {
+    "hashes": {
+      ".runtime/product-profile.json": "2bfb7e69b88388ef0b8861f18ca6e4e4071a5505a4ea6c60b88a874f265ce4a1",
+      ".runtime/product-image.bin": "1b6744ef2743453038beb50c35ecf44387f7f40bac10d4e36567c9c2b8fbfafe",
+      ".runtime/posters/state.json": "c9e05629e594c4baef7a40ef23b6beee4f6559e02a40fbad52f1a4779878333d",
+      ".runtime/video/state.json": "a6476653a064da406efdd7738682850237a3d80a058b978c66be5157b1b50ac3",
+      ".runtime/posters/guofeng-base.png": "555e9ace60eec7fc4ae49781338ac5490f294d2743ceaee285a0c41c0033f7d8",
+      ".runtime/posters/guofeng-poster.png": "bccf4ed1eb6f199377996f31a15a137161b1f951577d19c96539b9a4fa6eb517",
+      ".runtime/posters/youth-base.png": "4d995ddcae51d384454aae3f7ae850f9867ffd8854766620edd314090aa65349",
+      ".runtime/posters/youth-poster.png": "acf50c8e516ce5c26a28aa3b215420a7737520a19f42519f2b60e1293a0209a2",
+      ".runtime/posters/minimal-base.png": "7771bfc8d89d382c9c70489e002851f039155f1cc756010743d14c0011204beb",
+      ".runtime/posters/minimal-poster.png": "f591044b57046a10ebf52907ac6b3171f704be593825d78c58688f28773674f4"
+    },
+    "outputFiles": []
+  },
+  "statusesSeen": [
+    "提交中…",
+    "排队中",
+    "生成中",
+    "生成成功"
+  ],
+  "failureStatusesSeen": [
+    "提交中…",
+    "排队中",
+    "生成中",
+    "生成失败"
+  ],
+  "success": {
+    "requestId": "mock-video-ui-0001",
+    "providerRequestId": "mock-video-ui-0002",
+    "output": {
+      "file": "guofeng-20261220-175931-mockvideoui0.mp4",
+      "relativePath": ".runtime/video-ui-check-39172-bb7d804c/outputs/videos/guofeng-20261220-175931-mockvideoui0.mp4",
+      "url": "/api/video/file?v=83b6f60633d80ede",
+      "sha256": "83b6f60633d80ede90001ca58588de895cbfca3a7d9ff393b74ea19f90073f5e",
+      "bytes": 14518
+    },
+    "videoElement": {
+      "controls": true,
+      "playsInline": true,
+      "duration": 2,
+      "videoWidth": 360,
+      "videoHeight": 640,
+      "readyState": 4,
+      "played": true,
+      "currentTime": 0.810243,
+      "pausedAfterPause": true
+    },
+    "downloadHandler": {
+      "filename": "guofeng-20261220-175931-mockvideoui0.mp4",
+      "blobBytes": 14518,
+      "blobType": "video/mp4",
+      "sha256": "83b6f60633d80ede90001ca58588de895cbfca3a7d9ff393b74ea19f90073f5e"
+    },
+    "notice": {
+      "hidden": false,
+      "title": "视频生成成功",
+      "text": "已保存到 .runtime/video-ui-check-39172-bb7d804c/outputs/videos/guofeng-20261220-175931-mockvideoui0.mp4；可播放、下载或重新生成。"
+    }
+  },
+  "failure": {
+    "requestId": "mock-video-ui-0002",
+    "status": "failed",
+    "error": {
+      "code": "VIDEO_PROVIDER_FAILED",
+      "message": "模拟供应商失败：测试专用原因",
+      "at": "2026-12-20T09:59:35.581Z"
+    },
+    "providerStatus": "Failed",
+    "oldOutputPreserved": true,
+    "ui": {
+      "status": "生成失败",
+      "badge": "生成失败",
+      "sourceSummary": "国风典雅 · 原始底图",
+      "promptMeta": "自动生成，可修改",
+      "selectedStyle": "guofeng",
+      "sourceButtons": [
+        {
+          "style": "guofeng",
+          "disabled": false,
+          "selected": true,
+          "label": "重新选择素材"
+        },
+        {
+          "style": "youth",
+          "disabled": false,
+          "selected": false,
+          "label": "选作视频素材"
+        },
+        {
+          "style": "minimal",
+          "disabled": false,
+          "selected": false,
+          "label": "选作视频素材"
+        }
+      ],
+      "topBusy": false,
+      "topDisabled": false,
+      "generateDisabled": false,
+      "generateText": "重新生成视频",
+      "promptDisabled": false,
+      "downloadDisabled": false,
+      "referenceHidden": true,
+      "referenceLoaded": false,
+      "playerHidden": false,
+      "playerSrc": "/api/video/file?v=83b6f60633d80ede",
+      "playerReadyState": 4,
+      "playerWidth": 360,
+      "playerHeight": 640,
+      "placeholderHidden": true,
+      "loadingHidden": true,
+      "notice": {
+        "hidden": false,
+        "title": "视频生成失败",
+        "text": "模拟供应商失败：测试专用原因 旧视频已保留，可继续播放。"
+      },
+      "issues": []
+    }
+  },
+  "screenshots": [
+    "tests/artifacts/v06-video-mock-e2e-success-1440.png",
+    "tests/artifacts/v06-video-mock-e2e-failure-1440.png"
+  ],
+  "issueCount": 0,
+  "productionDataAfter": {
+    "hashes": {
+      ".runtime/product-profile.json": "2bfb7e69b88388ef0b8861f18ca6e4e4071a5505a4ea6c60b88a874f265ce4a1",
+      ".runtime/product-image.bin": "1b6744ef2743453038beb50c35ecf44387f7f40bac10d4e36567c9c2b8fbfafe",
+      ".runtime/posters/state.json": "c9e05629e594c4baef7a40ef23b6beee4f6559e02a40fbad52f1a4779878333d",
+      ".runtime/video/state.json": "a6476653a064da406efdd7738682850237a3d80a058b978c66be5157b1b50ac3",
+      ".runtime/posters/guofeng-base.png": "555e9ace60eec7fc4ae49781338ac5490f294d2743ceaee285a0c41c0033f7d8",
+      ".runtime/posters/guofeng-poster.png": "bccf4ed1eb6f199377996f31a15a137161b1f951577d19c96539b9a4fa6eb517",
+      ".runtime/posters/youth-base.png": "4d995ddcae51d384454aae3f7ae850f9867ffd8854766620edd314090aa65349",
+      ".runtime/posters/youth-poster.png": "acf50c8e516ce5c26a28aa3b215420a7737520a19f42519f2b60e1293a0209a2",
+      ".runtime/posters/minimal-base.png": "7771bfc8d89d382c9c70489e002851f039155f1cc756010743d14c0011204beb",
+      ".runtime/posters/minimal-poster.png": "f591044b57046a10ebf52907ac6b3171f704be593825d78c58688f28773674f4"
+    },
+    "outputFiles": []
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-21T05:53:46.133Z",
+  "selection": {
+    "style": "youth",
+    "style_name": "年轻潮流",
+    "selected_at": "2026-12-21T05:53:12.734Z",
+    "base_image": {
+      "style": "youth",
+      "file": "youth-base.png",
+      "relative_path": ".runtime/posters/youth-base.png",
+      "url": "/api/posters/image?style=youth&kind=base&v=1797745432531",
+      "media_type": "image/png",
+      "width": 960,
+      "height": 1280,
+      "bytes": 1324010,
+      "saved_at": "2026-12-20T05:43:52.531Z",
+      "seed": 585267073,
+      "model": "Kwai-Kolors/Kolors",
+      "sha256": "4d995ddcae51d384454aae3f7ae850f9867ffd8854766620edd314090aa65349"
+    },
+    "reference_image": {
+      "file": "youth-4d995ddcae51-720x1280.png",
+      "relative_path": ".runtime/video/references/youth-4d995ddcae51-720x1280.png",
+      "url": "/api/video/reference?v=23109d14d12a6657",
+      "media_type": "image/png",
+      "width": 720,
+      "height": 1280,
+      "bytes": 946906,
+      "saved_at": "2026-12-21T05:53:12.734Z",
+      "sha256": "23109d14d12a6657bb41d5d659515625cc20a01d7168e710013ab1ec0d3ff5a7",
+      "source_base_image": {
+        "file": "youth-base.png",
+        "relative_path": ".runtime/posters/youth-base.png",
+        "saved_at": "2026-12-20T05:43:52.531Z",
+        "sha256": "4d995ddcae51d384454aae3f7ae850f9867ffd8854766620edd314090aa65349"
+      },
+      "source_width": 960,
+      "source_height": 1280,
+      "source_ratio": "3:4",
+      "target_ratio": "9:16",
+      "adaptation": {
+        "method": "center-crop",
+        "description": "保持产品比例，按 9:16 画幅居中裁切并等比例缩放；不拉伸产品。"
+      }
+    },
+    "prompt": "以参考图为首帧，生成一条 5 秒竖版 9:16 产品展示视频。产品事实：名称：青花缠枝莲纹品茗杯；类别：陶瓷杯；主要颜色：白色、蓝色；外观：一只敞口、深腹、圈足的小杯，杯壁外撇，口沿较薄，底部有白色圈足。杯身白底，外壁绘有蓝色缠枝花卉纹样，可见多朵花及卷曲枝叶，纹样环绕杯身。表面呈光滑釉面观感；文化特征：杯身可见蓝色缠枝花卉纹样，呈青花式装饰特征；核心卖点：白底蓝花配色清晰，缠枝花卉纹样环绕杯身；敞口深腹造型，带圈足。保持产品的器型、比例、颜色、纹样、材质与首帧完全一致，不改造型、不替换、不拉伸变形。镜头从完整产品的中景平稳开始，缓慢向前推进，靠近产品表面可见的纹样、材质质感与轮廓细节，做一次短暂的局部特写，再缓慢拉回完整产品；运动平滑，无跳切。整体延续年轻潮流的撞色摄影棚气质，珊瑚橙与青蓝明亮对比，光影干净利落，现代动感。背景与首帧保持自然连贯并轻微虚化，产品始终清晰完整。不新增文字、字幕、logo、价格或品牌，不添加不存在的事实。",
+    "prompt_source": "auto",
+    "prompt_updated_at": null,
+    "product_digest": "518c12ed08e573fa602f772311b8bcc03175b2b454a91d82ecd5af558f86c43a"
+  },
+  "job": {
+    "status": "failed",
+    "request_id": null,
+    "provider_status": null,
+    "provider_reason": "SiliconFlow 拒绝了本次请求（HTTP 402）：Sorry, your account balance is insufficient。（trace: ti_q0zpqj5ixg2jl8lbjk）",
+    "error": {
+      "code": "SILICONFLOW_REQUEST_REJECTED",
+      "message": "SiliconFlow 拒绝了本次请求（HTTP 402）：Sorry, your account balance is insufficient。（trace: ti_q0zpqj5ixg2jl8lbjk）",
+      "at": "2026-12-21T05:53:46.133Z",
+      "provider_status": 402
+    },
+    "style": "youth",
+    "style_name": "年轻潮流",
+    "prompt": "以参考图为首帧，生成一条 5 秒竖版 9:16 产品展示视频。产品事实：名称：青花缠枝莲纹品茗杯；类别：陶瓷杯；主要颜色：白色、蓝色；外观：一只敞口、深腹、圈足的小杯，杯壁外撇，口沿较薄，底部有白色圈足。杯身白底，外壁绘有蓝色缠枝花卉纹样，可见多朵花及卷曲枝叶，纹样环绕杯身。表面呈光滑釉面观感；文化特征：杯身可见蓝色缠枝花卉纹样，呈青花式装饰特征；核心卖点：白底蓝花配色清晰，缠枝花卉纹样环绕杯身；敞口深腹造型，带圈足。保持产品的器型、比例、颜色、纹样、材质与首帧完全一致，不改造型、不替换、不拉伸变形。镜头从完整产品的中景平稳开始，缓慢向前推进，靠近产品表面可见的纹样、材质质感与轮廓细节，做一次短暂的局部特写，再缓慢拉回完整产品；运动平滑，无跳切。整体延续年轻潮流的撞色摄影棚气质，珊瑚橙与青蓝明亮对比，光影干净利落，现代动感。背景与首帧保持自然连贯并轻微虚化，产品始终清晰完整。不新增文字、字幕、logo、价格或品牌，不添加不存在的事实。",
+    "base_image": {
+      "style": "youth",
+      "file": "youth-base.png",
+      "relative_path": ".runtime/posters/youth-base.png",
+      "url": "/api/posters/image?style=youth&kind=base&v=1797745432531",
+      "media_type": "image/png",
+      "width": 960,
+      "height": 1280,
+      "bytes": 1324010,
+      "saved_at": "2026-12-20T05:43:52.531Z",
+      "seed": 585267073,
+      "model": "Kwai-Kolors/Kolors",
+      "sha256": "4d995ddcae51d384454aae3f7ae850f9867ffd8854766620edd314090aa65349"
+    },
+    "reference_image": {
+      "file": "youth-4d995ddcae51-720x1280.png",
+      "relative_path": ".runtime/video/references/youth-4d995ddcae51-720x1280.png",
+      "url": "/api/video/reference?v=23109d14d12a6657",
+      "media_type": "image/png",
+      "width": 720,
+      "height": 1280,
+      "bytes": 946906,
+      "saved_at": "2026-12-21T05:53:12.734Z",
+      "sha256": "23109d14d12a6657bb41d5d659515625cc20a01d7168e710013ab1ec0d3ff5a7",
+      "source_base_image": {
+        "file": "youth-base.png",
+        "relative_path": ".runtime/posters/youth-base.png",
+        "saved_at": "2026-12-20T05:43:52.531Z",
+        "sha256": "4d995ddcae51d384454aae3f7ae850f9867ffd8854766620edd314090aa65349"
+      },
+      "source_width": 960,
+      "source_height": 1280,
+      "source_ratio": "3:4",
+      "target_ratio": "9:16",
+      "adaptation": {
+        "method": "center-crop",
+        "description": "保持产品比例，按 9:16 画幅居中裁切并等比例缩放；不拉伸产品。"
+      }
+    },
+    "params": {
+      "model": "MiniMaxAI/MiniMax-H3",
+      "duration": 5,
+      "resolution": "480p",
+      "ratio": "9:16"
+    },
+    "submitted_at": "2026-12-21T05:53:45.711Z",
+    "last_checked_at": "2026-12-21T05:53:46.133Z",
+    "finished_at": "2026-12-21T05:53:46.133Z",
+    "provider": null,
+    "poll": {
+      "attempts": 0,
+      "consecutive_errors": 0,
+      "last_error": null
+    }
+  },
+  "output": null
+}

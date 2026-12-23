@@ -1,0 +1,13 @@
+- insert:
+    - id: creative-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: creative
+        transport: stdio
+        command: 'C:\Users\kegul\AppData\Local\Programs\Python\Python314\python.exe'
+        args:
+          - 'D:\deepseek harness\projects\P04-creative\creative_server.py'
+        cwd: 'D:\deepseek harness\projects\P04-creative'
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 180000
+        failOnStartupError: true

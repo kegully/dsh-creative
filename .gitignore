@@ -1,0 +1,21 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 运行时发现文件（含 DSH 识别桥接令牌）
+.runtime/
+
+# 本地生成的海报/视频成品与媒体文件（保留在磁盘，不提交）
+outputs/
+
+# 浏览器验收产生的临时配置目录
+tests/.edge-profile*/
+tests/.edge-smoke/
+
+# 验收过程中生成的非交付文件
+tests/artifacts/not-an-image.txt
+tests/artifacts/failure.png
+
+# 本地密钥配置（不要提交）
+.env

@@ -1,0 +1,439 @@
+{
+  "checkedAt": "2026-12-20 16:42:58+0800",
+  "appUrl": "http://127.0.0.1:8000/",
+  "mode": "real workbench UI against existing user data; no generation button click and no real provider generation",
+  "appVersion": "工作台 v0.6",
+  "realVideoGenerationTriggered": false,
+  "videoGenerateFetchCountFromUi": 0,
+  "providerCallsMadeByThisUiCheck": 0,
+  "currentBaseImageHashes": {
+    "guofeng": "555e9ace60eec7fc4ae49781338ac5490f294d2743ceaee285a0c41c0033f7d8",
+    "youth": "4d995ddcae51d384454aae3f7ae850f9867ffd8854766620edd314090aa65349",
+    "minimal": "7771bfc8d89d382c9c70489e002851f039155f1cc756010743d14c0011204beb"
+  },
+  "currentPosterImageHashes": {
+    "guofeng": "bccf4ed1eb6f199377996f31a15a137161b1f951577d19c96539b9a4fa6eb517",
+    "youth": "acf50c8e516ce5c26a28aa3b215420a7737520a19f42519f2b60e1293a0209a2",
+    "minimal": "f591044b57046a10ebf52907ac6b3171f704be593825d78c58688f28773674f4"
+  },
+  "baseAndPosterHashesUnchanged": true,
+  "initialVideoState": {
+    "selectionStyle": "guofeng",
+    "promptSource": "auto",
+    "promptLength": 422,
+    "promptSha256": "0f62f561a22101d3e47cb728f02a718edda86f27dea4d428ce5ac0f6738b0bb5",
+    "referenceWidth": 720,
+    "referenceHeight": 1280,
+    "referenceSha256": "7478408780f58ad69a9b91c87eacd91c10ceb9293e6f9b87fc14d1076343a73b",
+    "referenceSourceBaseSha256": "555e9ace60eec7fc4ae49781338ac5490f294d2743ceaee285a0c41c0033f7d8",
+    "jobStatus": "idle",
+    "requestId": null,
+    "output": null,
+    "stale": false,
+    "outputsFilesBefore": []
+  },
+  "uiInitial": {
+    "version": "工作台 v0.6",
+    "status": "待生成",
+    "badge": "可生成",
+    "selectedStyle": "guofeng",
+    "sourceSummary": "国风典雅 · 原始底图",
+    "promptLength": 422,
+    "promptMeta": "自动生成，可修改",
+    "referenceLoaded": true,
+    "referenceHidden": false,
+    "playerHidden": true,
+    "generateDisabled": false,
+    "topDisabled": false,
+    "downloadDisabled": true,
+    "issues": []
+  },
+  "uiSelectedYouth": {
+    "style": "youth",
+    "styleName": "年轻潮流",
+    "referenceWidth": 720,
+    "referenceHeight": 1280,
+    "sourceRatio": "3:4",
+    "targetRatio": "9:16",
+    "promptSource": "auto"
+  },
+  "uiPromptSave": {
+    "savedPrompt": "以参考图为首帧，镜头缓慢推进，保持青花缠枝莲纹品茗杯的器型、颜色和纹样一致。",
+    "promptSaved": true,
+    "promptSource": "user",
+    "ui": {
+      "valueMatches": true,
+      "meta": "已手动修改，可继续编辑"
+    }
+  },
+  "uiRestored": {
+    "selectedStyle": "guofeng",
+    "sourceSummary": "国风典雅 · 原始底图",
+    "promptMeta": "自动生成，可修改",
+    "promptLength": 422,
+    "referenceLoaded": true,
+    "referenceHidden": false,
+    "playerHidden": true,
+    "playerSrc": "",
+    "placeholderHidden": true,
+    "generateDisabled": false,
+    "downloadDisabled": true,
+    "videoGenerateFetchCount": 0,
+    "issues": [],
+    "layoutOverflow": false
+  },
+  "finalVideoState": {
+    "selectionStyle": "guofeng",
+    "promptSource": "auto",
+    "promptLength": 422,
+    "promptSha256": "0f62f561a22101d3e47cb728f02a718edda86f27dea4d428ce5ac0f6738b0bb5",
+    "promptMatchesInitialAuto": true,
+    "referenceSha256": "7478408780f58ad69a9b91c87eacd91c10ceb9293e6f9b87fc14d1076343a73b",
+    "jobStatus": "idle",
+    "requestId": null,
+    "output": null,
+    "outputsFilesAfter": []
+  },
+  "layoutChecks": {
+    "1440": {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "documentOverflow": false,
+      "scrollWidth": 1440,
+      "actions": [
+        {
+          "action": "recognition",
+          "left": 110,
+          "right": 509,
+          "fits": true
+        },
+        {
+          "action": "poster",
+          "left": 521,
+          "right": 919,
+          "fits": true
+        },
+        {
+          "action": "video",
+          "left": 931,
+          "right": 1330,
+          "fits": true
+        }
+      ],
+      "sources": [
+        {
+          "style": "guofeng",
+          "disabled": false,
+          "label": "重新选择素材",
+          "selected": true,
+          "left": 101,
+          "right": 364
+        },
+        {
+          "style": "youth",
+          "disabled": false,
+          "label": "选作视频素材",
+          "selected": false,
+          "left": 414,
+          "right": 676
+        },
+        {
+          "style": "minimal",
+          "disabled": false,
+          "label": "选作视频素材",
+          "selected": false,
+          "left": 726,
+          "right": 989
+        }
+      ],
+      "videoPanel": {
+        "left": 1091,
+        "right": 1291,
+        "width": 200,
+        "height": 356,
+        "top": 2325
+      },
+      "reference": {
+        "hidden": false,
+        "complete": true,
+        "naturalWidth": 720,
+        "naturalHeight": 1280,
+        "src": "/api/video/reference?v=7478408780f58ad6"
+      },
+      "player": {
+        "hidden": true,
+        "src": ""
+      },
+      "status": "待生成",
+      "badge": "可生成",
+      "topDisabled": false,
+      "generateDisabled": false,
+      "downloadDisabled": true,
+      "promptMeta": "自动生成，可修改",
+      "issues": []
+    },
+    "1024": {
+      "viewport": [
+        1024,
+        768
+      ],
+      "documentOverflow": false,
+      "scrollWidth": 1024,
+      "actions": [
+        {
+          "action": "recognition",
+          "left": 50,
+          "right": 350,
+          "fits": true
+        },
+        {
+          "action": "poster",
+          "left": 362,
+          "right": 662,
+          "fits": true
+        },
+        {
+          "action": "video",
+          "left": 674,
+          "right": 974,
+          "fits": true
+        }
+      ],
+      "sources": [
+        {
+          "style": "guofeng",
+          "disabled": false,
+          "label": "重新选择素材",
+          "selected": true,
+          "left": 41,
+          "right": 322
+        },
+        {
+          "style": "youth",
+          "disabled": false,
+          "label": "选作视频素材",
+          "selected": false,
+          "left": 372,
+          "right": 652
+        },
+        {
+          "style": "minimal",
+          "disabled": false,
+          "label": "选作视频素材",
+          "selected": false,
+          "left": 702,
+          "right": 983
+        }
+      ],
+      "videoPanel": {
+        "left": 47,
+        "right": 247,
+        "width": 200,
+        "height": 356,
+        "top": 3288
+      },
+      "reference": {
+        "hidden": false,
+        "complete": true,
+        "naturalWidth": 720,
+        "naturalHeight": 1280,
+        "src": "/api/video/reference?v=7478408780f58ad6"
+      },
+      "player": {
+        "hidden": true,
+        "src": ""
+      },
+      "status": "待生成",
+      "badge": "可生成",
+      "topDisabled": false,
+      "generateDisabled": false,
+      "downloadDisabled": true,
+      "promptMeta": "自动生成，可修改",
+      "issues": []
+    },
+    "768": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "documentOverflow": false,
+      "scrollWidth": 768,
+      "actions": [
+        {
+          "action": "recognition",
+          "left": 50,
+          "right": 718,
+          "fits": true
+        },
+        {
+          "action": "poster",
+          "left": 50,
+          "right": 718,
+          "fits": true
+        },
+        {
+          "action": "video",
+          "left": 50,
+          "right": 718,
+          "fits": true
+        }
+      ],
+      "sources": [
+        {
+          "style": "guofeng",
+          "disabled": false,
+          "label": "重新选择素材",
+          "selected": true,
+          "left": 41,
+          "right": 236
+        },
+        {
+          "style": "youth",
+          "disabled": false,
+          "label": "选作视频素材",
+          "selected": false,
+          "left": 286,
+          "right": 482
+        },
+        {
+          "style": "minimal",
+          "disabled": false,
+          "label": "选作视频素材",
+          "selected": false,
+          "left": 532,
+          "right": 727
+        }
+      ],
+      "videoPanel": {
+        "left": 47,
+        "right": 247,
+        "width": 200,
+        "height": 356,
+        "top": 4215
+      },
+      "reference": {
+        "hidden": false,
+        "complete": true,
+        "naturalWidth": 720,
+        "naturalHeight": 1280,
+        "src": "/api/video/reference?v=7478408780f58ad6"
+      },
+      "player": {
+        "hidden": true,
+        "src": ""
+      },
+      "status": "待生成",
+      "badge": "可生成",
+      "topDisabled": false,
+      "generateDisabled": false,
+      "downloadDisabled": true,
+      "promptMeta": "自动生成，可修改",
+      "issues": []
+    },
+    "390": {
+      "viewport": [
+        390,
+        844
+      ],
+      "documentOverflow": false,
+      "scrollWidth": 390,
+      "actions": [
+        {
+          "action": "recognition",
+          "left": 34,
+          "right": 356,
+          "fits": true
+        },
+        {
+          "action": "poster",
+          "left": 34,
+          "right": 356,
+          "fits": true
+        },
+        {
+          "action": "video",
+          "left": 34,
+          "right": 356,
+          "fits": true
+        }
+      ],
+      "sources": [
+        {
+          "style": "guofeng",
+          "disabled": false,
+          "label": "重新选择素材",
+          "selected": true,
+          "left": 155,
+          "right": 359
+        },
+        {
+          "style": "youth",
+          "disabled": false,
+          "label": "选作视频素材",
+          "selected": false,
+          "left": 155,
+          "right": 359
+        },
+        {
+          "style": "minimal",
+          "disabled": false,
+          "label": "选作视频素材",
+          "selected": false,
+          "left": 155,
+          "right": 359
+        }
+      ],
+      "videoPanel": {
+        "left": 95,
+        "right": 295,
+        "width": 200,
+        "height": 356,
+        "top": 5440
+      },
+      "reference": {
+        "hidden": false,
+        "complete": true,
+        "naturalWidth": 720,
+        "naturalHeight": 1280,
+        "src": "/api/video/reference?v=7478408780f58ad6"
+      },
+      "player": {
+        "hidden": true,
+        "src": ""
+      },
+      "status": "待生成",
+      "badge": "可生成",
+      "topDisabled": false,
+      "generateDisabled": false,
+      "downloadDisabled": true,
+      "promptMeta": "自动生成，可修改",
+      "issues": []
+    }
+  },
+  "offlineTestResults": {
+    "poster_check": {
+      "passed": 50,
+      "failed": 0,
+      "network": false
+    },
+    "typography_check": {
+      "passed": 78,
+      "failed": 0,
+      "network": false
+    },
+    "video_check": {
+      "passed": 119,
+      "failed": 0,
+      "network": "local mock providers only"
+    }
+  },
+  "screenshots": [
+    "tests/artifacts/v06-video-material-selected-1440.png",
+    "tests/artifacts/v06-video-initial-1440.png",
+    "tests/artifacts/v06-video-panel-1440.png",
+    "tests/artifacts/v06-video-panel-390.png",
+    "tests/artifacts/v06-video-mobile-390.png"
+  ]
+}

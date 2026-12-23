@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AI Creative workbench recognition bridge",
+    "description": "Provides product-image recognition and promotional-copy drafting for the local AI创意坊 workbench. The bridge calls the DeepSeek multimodal model that DSH currently selects as its default and registers loopback-only routes: recognition returns six fields shaped as value and needsReview, while the promotional draft returns title, slogan, audience and extra copy. The AI创意坊 server.py must be running, and this plugin must be installed. If DSH is not running, the account is signed out, or the default model does not accept images, the workbench shows a clear error. Disabling or removing the bridge withdraws its local routes and discovery file, so the workbench can no longer call recognition or copy drafting."
+  }
+}
