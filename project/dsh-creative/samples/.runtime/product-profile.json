@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "revision": 12,
+  "updatedAt": "2026-12-21T05:46:21.496Z",
+  "image": {
+    "id": "72847acf24ac4bf08d3ed2a2f9e282e5",
+    "name": "4.1产品图片.jpg",
+    "mediaType": "image/jpeg",
+    "width": 790,
+    "height": 790,
+    "bytes": 42779,
+    "storedAt": "2026-12-20T03:53:52.950Z",
+    "url": "/api/product-profile/image?v=72847acf24ac4bf08d3ed2a2f9e282e5"
+  },
+  "originalRecognition": {
+    "fields": {
+      "name": {
+        "value": "",
+        "needsReview": true
+      },
+      "category": {
+        "value": "陶瓷杯",
+        "needsReview": true
+      },
+      "appearance": {
+        "value": "一只敞口、深腹、圈足的小杯，杯壁外撇，口沿较薄，底部有白色圈足。杯身白底，外壁绘有蓝色缠枝花卉纹样，可见多朵花及卷曲枝叶，纹样环绕杯身。表面呈光滑釉面观感。",
+        "needsReview": false
+      },
+      "colors": {
+        "value": "白色、蓝色",
+        "needsReview": false
+      },
+      "culture": {
+        "value": "杯身可见蓝色缠枝花卉纹样，呈青花式装饰特征。",
+        "needsReview": true
+      },
+      "sellingPoints": {
+        "value": "白底蓝花配色清晰，缠枝花卉纹样环绕杯身；敞口深腹造型，带圈足。",
+        "needsReview": true
+      }
+    },
+    "meta": {
+      "provider": "deepseek-account",
+      "model": "deepseek-flash",
+      "reasoningEffort": "off",
+      "latencyMs": 1720,
+      "image": {
+        "mediaType": "image/jpeg",
+        "width": 790,
+        "height": 790,
+        "bytes": 42779
+      }
+    },
+    "recognizedAt": "2026-12-20T03:54:04.091Z",
+    "imageId": "72847acf24ac4bf08d3ed2a2f9e282e5"
+  },
+  "currentProduct": {
+    "name": {
+      "value": "青花缠枝莲纹品茗杯",
+      "needsReview": false
+    },
+    "category": {
+      "value": "陶瓷杯",
+      "needsReview": false
+    },
+    "appearance": {
+      "value": "一只敞口、深腹、圈足的小杯，杯壁外撇，口沿较薄，底部有白色圈足。杯身白底，外壁绘有蓝色缠枝花卉纹样，可见多朵花及卷曲枝叶，纹样环绕杯身。表面呈光滑釉面观感。",
+      "needsReview": false
+    },
+    "colors": {
+      "value": "白色、蓝色",
+      "needsReview": false
+    },
+    "culture": {
+      "value": "杯身可见蓝色缠枝花卉纹样，呈青花式装饰特征。",
+      "needsReview": false
+    },
+    "sellingPoints": {
+      "value": "白底蓝花配色清晰，缠枝花卉纹样环绕杯身；敞口深腹造型，带圈足。",
+      "needsReview": false
+    }
+  },
+  "currentPromo": {
+    "title": "蓝花映清茶",
+    "slogan": "白底蓝花，缠枝环绕；敞口深腹，圈足小杯。",
+    "audience": "适合日常品茗、茶席搭配，以及喜爱青花装饰风格的人群。",
+    "extra": "可围绕白底蓝花、缠枝花卉纹样、敞口深腹与圈足等视觉特征展开传播，语气简洁雅致；建议搭配茶席、日常品饮场景。避免使用未经确认的产地、工艺、材质参数、功效或认证等表述。"
+  },
+  "promoDraft": {
+    "fields": {
+      "title": "青花缠枝莲纹品茗杯",
+      "slogan": "白底蓝花，缠枝环绕；敞口深腹，圈足小杯。",
+      "audience": "适合日常品茗、茶席搭配，以及喜爱青花装饰风格的人群。",
+      "extra": "可围绕白底蓝花、缠枝花卉纹样、敞口深腹与圈足等视觉特征展开传播，语气简洁雅致；建议搭配茶席、日常品饮场景。避免使用未经确认的产地、工艺、材质参数、功效或认证等表述。"
+    },
+    "meta": {
+      "provider": "deepseek-account",
+      "model": "deepseek-flash",
+      "reasoningEffort": "off",
+      "latencyMs": 2503
+    },
+    "generatedAt": "2026-12-21T02:25:14.316Z"
+  },
+  "promoOwnership": "user",
+  "confirmedProduct": {
+    "fields": {
+      "name": {
+        "value": "青花缠枝莲纹品茗杯",
+        "needsReview": false
+      },
+      "category": {
+        "value": "陶瓷杯",
+        "needsReview": false
+      },
+      "appearance": {
+        "value": "一只敞口、深腹、圈足的小杯，杯壁外撇，口沿较薄，底部有白色圈足。杯身白底，外壁绘有蓝色缠枝花卉纹样，可见多朵花及卷曲枝叶，纹样环绕杯身。表面呈光滑釉面观感。",
+        "needsReview": false
+      },
+      "colors": {
+        "value": "白色、蓝色",
+        "needsReview": false
+      },
+      "culture": {
+        "value": "杯身可见蓝色缠枝花卉纹样，呈青花式装饰特征。",
+        "needsReview": false
+      },
+      "sellingPoints": {
+        "value": "白底蓝花配色清晰，缠枝花卉纹样环绕杯身；敞口深腹造型，带圈足。",
+        "needsReview": false
+      }
+    },
+    "confirmedAt": "2026-12-20T04:26:24.382Z",
+    "imageId": "72847acf24ac4bf08d3ed2a2f9e282e5"
+  },
+  "unified": {
+    "version": 1,
+    "product": {
+      "name": "青花缠枝莲纹品茗杯",
+      "category": "陶瓷杯",
+      "appearance": "一只敞口、深腹、圈足的小杯，杯壁外撇，口沿较薄，底部有白色圈足。杯身白底，外壁绘有蓝色缠枝花卉纹样，可见多朵花及卷曲枝叶，纹样环绕杯身。表面呈光滑釉面观感。",
+      "colors": "白色、蓝色",
+      "culture": "杯身可见蓝色缠枝花卉纹样，呈青花式装饰特征。",
+      "sellingPoints": "白底蓝花配色清晰，缠枝花卉纹样环绕杯身；敞口深腹造型，带圈足。"
+    },
+    "promo": {
+      "title": "蓝花映清茶",
+      "slogan": "白底蓝花，缠枝环绕；敞口深腹，圈足小杯。",
+      "audience": "适合日常品茗、茶席搭配，以及喜爱青花装饰风格的人群。",
+      "extra": "可围绕白底蓝花、缠枝花卉纹样、敞口深腹与圈足等视觉特征展开传播，语气简洁雅致；建议搭配茶席、日常品饮场景。避免使用未经确认的产地、工艺、材质参数、功效或认证等表述。"
+    },
+    "image": {
+      "id": "72847acf24ac4bf08d3ed2a2f9e282e5",
+      "name": "4.1产品图片.jpg",
+      "mediaType": "image/jpeg",
+      "width": 790,
+      "height": 790,
+      "bytes": 42779,
+      "url": "/api/product-profile/image?v=72847acf24ac4bf08d3ed2a2f9e282e5"
+    },
+    "source": {
+      "recognition": {
+        "provider": "deepseek-account",
+        "model": "deepseek-flash",
+        "recognizedAt": "2026-12-20T03:54:04.091Z"
+      },
+      "confirmedAt": "2026-12-20T04:26:24.382Z"
+    },
+    "generatedAt": "2026-12-21T05:46:21.496Z"
+  }
+}

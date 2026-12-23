@@ -1,0 +1,36 @@
+{
+  "name": "dsh-creative",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI创意坊本地工作台组合包：通过 mcpManager 注册 creative stdio 服务，提供项目读取、试排海报、视频提交确认与视频状态查询，并附带本机网页启动脚本、安装脚本与样例数据。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "setup.cmd",
+    "start_web.cmd",
+    "requirements.txt",
+    "README.md",
+    ".env.example",
+    "locale/*.json",
+    "icon.svg",
+    "index.html",
+    "assets",
+    "scripts",
+    "samples"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  }
+}

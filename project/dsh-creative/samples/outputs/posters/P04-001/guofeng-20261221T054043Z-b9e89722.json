@@ -1,0 +1,362 @@
+{
+  "ok": true,
+  "style": "guofeng",
+  "persisted": false,
+  "output": {
+    "relativePath": "outputs/posters/P04-001/guofeng-20261221T054043Z-b9e89722.png",
+    "bytes": 1238926,
+    "width": 960,
+    "height": 1280,
+    "sha256": "70f2af144ff255088fdfa0bebda5004d8727a8e5d642aeecd1a36a87665ed9c1"
+  },
+  "baseImage": {
+    "file": "guofeng-base.png",
+    "relative_path": ".runtime/posters/guofeng-base.png",
+    "saved_at": "2026-12-20T05:47:25.971Z",
+    "sha256": "555e9ace60eec7fc4ae49781338ac5490f294d2743ceaee285a0c41c0033f7d8"
+  },
+  "copy": {
+    "title": "蓝花映清茶",
+    "slogan": "白底蓝花，缠枝环绕；敞口深腹，圈足小杯。"
+  },
+  "product": {
+    "name": "青花缠枝莲纹品茗杯",
+    "category": "陶瓷杯",
+    "appearance": "一只敞口、深腹、圈足的小杯，杯壁外撇，口沿较薄，底部有白色圈足。杯身白底，外壁绘有蓝色缠枝花卉纹样，可见多朵花及卷曲枝叶，纹样环绕杯身。表面呈光滑釉面观感。",
+    "colors": "白色、蓝色",
+    "culture": "杯身可见蓝色缠枝花卉纹样，呈青花式装饰特征。",
+    "sellingPoints": "白底蓝花配色清晰，缠枝花卉纹样环绕杯身；敞口深腹造型，带圈足。"
+  },
+  "typography": {
+    "style_key": "guofeng",
+    "label": "国风典雅",
+    "canvas": {
+      "width": 960,
+      "height": 1280
+    },
+    "design_scale": 1.0,
+    "content_scale": 1.0,
+    "align": "center",
+    "position": "顶部居中",
+    "safe_zone": {
+      "left": 80.0,
+      "right": 880.0,
+      "top": 0,
+      "bottom": 404.0
+    },
+    "content_width": 800.0,
+    "bottom": 270.0,
+    "elements": [
+      {
+        "kind": "rule",
+        "role": "装饰线",
+        "x": 448.0,
+        "y": 46.0,
+        "width": 64.0,
+        "height": 2,
+        "color": "#C7A36A",
+        "margin_after": 18.0
+      },
+      {
+        "kind": "text",
+        "role": "kicker",
+        "role_label": "辅助文字·产品名称",
+        "text": "青花缠枝莲纹品茗杯",
+        "font_family": "Noto Sans SC",
+        "font_family_zh": "思源黑体",
+        "font_file": "assets/fonts/NotoSansSC-Variable.ttf",
+        "font_weight": 500,
+        "font_weight_label": "Medium",
+        "font_size_px": 20,
+        "line_height_ratio": 1.3,
+        "color": "#E8C58F",
+        "color_rgb": [
+          232,
+          197,
+          143
+        ],
+        "align": "center",
+        "position": "顶部居中",
+        "anchor_x": 480.0,
+        "anchor_anchor": "la",
+        "x": 480.0,
+        "y": 66.0,
+        "width": 180.0,
+        "max_width": 800.0,
+        "height": 30.0,
+        "line_advance": 30,
+        "lines": [
+          "青花缠枝莲纹品茗杯"
+        ],
+        "line_widths": [
+          180.0
+        ],
+        "line_lefts": [
+          390.0
+        ],
+        "line_tops": [
+          66.0
+        ],
+        "margin_after": 14.0,
+        "font_fallback": false,
+        "min_contrast": 9.61,
+        "contrast_threshold": 4.5,
+        "contrast_passed": true,
+        "text_complete": true
+      },
+      {
+        "kind": "text",
+        "role": "title",
+        "role_label": "标题",
+        "text": "蓝花映清茶",
+        "font_family": "ZCOOL XiaoWei",
+        "font_family_zh": "站酷小薇体",
+        "font_file": "assets/fonts/ZCOOLXiaoWei-Regular.ttf",
+        "font_weight": null,
+        "font_weight_label": "",
+        "font_size_px": 64,
+        "line_height_ratio": 1.22,
+        "color": "#F8EDDB",
+        "color_rgb": [
+          248,
+          237,
+          219
+        ],
+        "align": "center",
+        "position": "顶部居中",
+        "anchor_x": 480.0,
+        "anchor_anchor": "la",
+        "x": 480.0,
+        "y": 110.0,
+        "width": 330.0,
+        "max_width": 800.0,
+        "height": 65.0,
+        "line_advance": 78,
+        "lines": [
+          "蓝花映清茶"
+        ],
+        "line_widths": [
+          330.0
+        ],
+        "line_lefts": [
+          315.0
+        ],
+        "line_tops": [
+          110.0
+        ],
+        "margin_after": 10.0,
+        "font_fallback": false,
+        "min_contrast": 13.09,
+        "contrast_threshold": 3.0,
+        "contrast_passed": true,
+        "text_complete": true
+      },
+      {
+        "kind": "rule",
+        "role": "装饰线",
+        "x": 456.0,
+        "y": 185.0,
+        "width": 48.0,
+        "height": 1,
+        "color": "#C7A36A",
+        "margin_after": 16.0
+      },
+      {
+        "kind": "text",
+        "role": "slogan",
+        "role_label": "宣传语",
+        "text": "白底蓝花，缠枝环绕；敞口深腹，圈足小杯。",
+        "font_family": "ZCOOL XiaoWei",
+        "font_family_zh": "站酷小薇体",
+        "font_file": "assets/fonts/ZCOOLXiaoWei-Regular.ttf",
+        "font_weight": null,
+        "font_weight_label": "",
+        "font_size_px": 26,
+        "line_height_ratio": 1.58,
+        "color": "#F0E2CB",
+        "color_rgb": [
+          240,
+          226,
+          203
+        ],
+        "align": "center",
+        "position": "顶部居中",
+        "anchor_x": 480.0,
+        "anchor_anchor": "la",
+        "x": 480.0,
+        "y": 202.0,
+        "width": 540.0,
+        "max_width": 800.0,
+        "height": 27.0,
+        "line_advance": 41,
+        "lines": [
+          "白底蓝花，缠枝环绕；敞口深腹，圈足小杯。"
+        ],
+        "line_widths": [
+          540.0
+        ],
+        "line_lefts": [
+          210.0
+        ],
+        "line_tops": [
+          202.0
+        ],
+        "margin_after": 16.0,
+        "font_fallback": false,
+        "min_contrast": 11.43,
+        "contrast_threshold": 4.5,
+        "contrast_passed": true,
+        "text_complete": true
+      },
+      {
+        "kind": "text",
+        "role": "footer",
+        "role_label": "辅助文字·产品信息",
+        "text": "陶瓷杯 · 白色、蓝色",
+        "font_family": "Noto Sans SC",
+        "font_family_zh": "思源黑体",
+        "font_file": "assets/fonts/NotoSansSC-Variable.ttf",
+        "font_weight": 500,
+        "font_weight_label": "Medium",
+        "font_size_px": 17,
+        "line_height_ratio": 1.3,
+        "color": "#DBC5A3",
+        "color_rgb": [
+          219,
+          197,
+          163
+        ],
+        "align": "center",
+        "position": "顶部居中",
+        "anchor_x": 480.0,
+        "anchor_anchor": "la",
+        "x": 480.0,
+        "y": 245.0,
+        "width": 161.0,
+        "max_width": 800.0,
+        "height": 25.0,
+        "line_advance": 25,
+        "lines": [
+          "陶瓷杯 · 白色、蓝色"
+        ],
+        "line_widths": [
+          161.0
+        ],
+        "line_lefts": [
+          399.5
+        ],
+        "line_tops": [
+          245.0
+        ],
+        "margin_after": 0.0,
+        "font_fallback": false,
+        "min_contrast": 9.25,
+        "contrast_threshold": 4.5,
+        "contrast_passed": true,
+        "text_complete": true
+      }
+    ],
+    "used_fonts": [
+      {
+        "file": "NotoSansSC-Variable.ttf",
+        "family": "Noto Sans SC",
+        "family_zh": "思源黑体",
+        "variable": true,
+        "license": "SIL Open Font License 1.1",
+        "license_file": "assets/fonts/OFL-NotoSansSC.txt",
+        "source": "https://github.com/google/fonts/tree/main/ofl/notosanssc",
+        "weight_used": 500
+      },
+      {
+        "file": "ZCOOLXiaoWei-Regular.ttf",
+        "family": "ZCOOL XiaoWei",
+        "family_zh": "站酷小薇体",
+        "variable": false,
+        "license": "SIL Open Font License 1.1",
+        "license_file": "assets/fonts/OFL-ZCOOLXiaoWei.txt",
+        "source": "https://github.com/google/fonts/tree/main/ofl/zcoolxiaowei",
+        "weight_used": null
+      }
+    ],
+    "all_text_supported": true,
+    "engine": "Pillow 11.3.0 + FreeType",
+    "font_fallback_used": false,
+    "fit_scale": 1.0,
+    "copy": {
+      "title": "蓝花映清茶",
+      "slogan": "白底蓝花，缠枝环绕；敞口深腹，圈足小杯。",
+      "name": "青花缠枝莲纹品茗杯",
+      "category": "陶瓷杯",
+      "colors": "白色、蓝色"
+    },
+    "checks": {
+      "all_text_supported": true,
+      "all_contrast_passed": true,
+      "min_contrast": 9.25,
+      "text_layers": [
+        {
+          "role": "kicker",
+          "role_label": "辅助文字·产品名称",
+          "lines": 1,
+          "text_complete": true,
+          "min_contrast": 9.61,
+          "contrast_passed": true
+        },
+        {
+          "role": "title",
+          "role_label": "标题",
+          "lines": 1,
+          "text_complete": true,
+          "min_contrast": 13.09,
+          "contrast_passed": true
+        },
+        {
+          "role": "slogan",
+          "role_label": "宣传语",
+          "lines": 1,
+          "text_complete": true,
+          "min_contrast": 11.43,
+          "contrast_passed": true
+        },
+        {
+          "role": "footer",
+          "role_label": "辅助文字·产品信息",
+          "lines": 1,
+          "text_complete": true,
+          "min_contrast": 9.25,
+          "contrast_passed": true
+        }
+      ],
+      "fonts_used": [
+        {
+          "family": "Noto Sans SC",
+          "license": "SIL Open Font License 1.1",
+          "license_file": "assets/fonts/OFL-NotoSansSC.txt"
+        },
+        {
+          "family": "ZCOOL XiaoWei",
+          "license": "SIL Open Font License 1.1",
+          "license_file": "assets/fonts/OFL-ZCOOLXiaoWei.txt"
+        }
+      ]
+    }
+  },
+  "runtimePosterSha256": "a41ebcc7237464bf366845070eb2aacd99b2c1bdab23cb1ad1cdd03c6574b10d",
+  "matchesRuntimePoster": false,
+  "artifact_id": "poster-P04-001-guofeng-70f2af144ff25508",
+  "project_id": "P04-001",
+  "title": "蓝花映清茶",
+  "thumbnail": {
+    "file": "poster-P04-001-guofeng-70f2af144ff25508.jpg",
+    "relative_path": "outputs/posters/P04-001/thumbnails/poster-P04-001-guofeng-70f2af144ff25508.jpg",
+    "media_type": "image/jpeg",
+    "width": 270,
+    "height": 360,
+    "bytes": 21494,
+    "sha256": "373ce4bc53f52dc1f50eac7f322951fda9d40ced4087685c7f527a95415687e4"
+  },
+  "creative_server": {
+    "requested_project_id": "P04-001",
+    "persisted": false
+  }
+}
