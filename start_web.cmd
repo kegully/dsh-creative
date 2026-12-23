@@ -22,7 +22,7 @@ if not exist "%PACKAGE_DIR%\scripts\server.py" (
   exit /b 1
 )
 
-set "AI_CREATIVE_DATA_DIR=%USERPROFILE%\AI-Creative\data"
+if not defined AI_CREATIVE_DATA_DIR set "AI_CREATIVE_DATA_DIR=%USERPROFILE%\AI-Creative\data"
 set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 

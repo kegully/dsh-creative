@@ -77,8 +77,7 @@
           "seed": 1534159983,
           "timings": {
             "inference": 5.014
-          },
-          "trace_id": "ti_yuoz1nbfyp2hunzmsa"
+          }
         },
         "saved_path": ".runtime/posters/guofeng-base.png",
         "media_type": "image/png",
@@ -497,8 +496,7 @@
           "seed": 585267073,
           "timings": {
             "inference": 7.446
-          },
-          "trace_id": "ti_3z56vm1s4s1cx0x1aa"
+          }
         },
         "saved_path": ".runtime/posters/youth-base.png",
         "media_type": "image/png",
@@ -892,8 +890,7 @@
           "seed": 1925213799,
           "timings": {
             "inference": 4.677
-          },
-          "trace_id": "ti_gh8ud3ej3e1e4tvyk8"
+          }
         },
         "saved_path": ".runtime/posters/minimal-base.png",
         "media_type": "image/png",

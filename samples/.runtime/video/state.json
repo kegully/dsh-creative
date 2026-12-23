@@ -53,10 +53,10 @@
     "status": "failed",
     "request_id": null,
     "provider_status": null,
-    "provider_reason": "SiliconFlow 拒绝了本次请求（HTTP 402）：Sorry, your account balance is insufficient。（trace: ti_q0zpqj5ixg2jl8lbjk）",
+    "provider_reason": "SiliconFlow 拒绝了本次请求（HTTP 402）。",
     "error": {
       "code": "SILICONFLOW_REQUEST_REJECTED",
-      "message": "SiliconFlow 拒绝了本次请求（HTTP 402）：Sorry, your account balance is insufficient。（trace: ti_q0zpqj5ixg2jl8lbjk）",
+      "message": "SiliconFlow 拒绝了本次请求（HTTP 402）。",
       "at": "2026-12-21T05:53:46.133Z",
       "provider_status": 402
     },
