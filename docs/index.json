@@ -22,10 +22,9 @@
       },
       "icon": "icon.svg",
       "author": "kegully",
-      "homepage": "https://github.com/kegully/dsh-creative/tree/main/dsh-creative",
+      "homepage": "https://github.com/kegully/dsh-creative#readme",
       "repository": {
-        "url": "https://github.com/kegully/dsh-creative",
-        "directory": "dsh-creative"
+        "url": "https://github.com/kegully/dsh-creative"
       },
       "metadata": {
         "category": "creative",
@@ -45,8 +44,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/kegully/dsh-creative.git",
-            "commit": "0036c700f51d66c59dd2d9a3f082f1fd8dc04e62",
-            "path": "dsh-creative"
+            "commit": "6d7f359bd1822980fe1f325db02276e3e9458ac8"
           },
           "engines": {
             "dsh": "^0.3.0-rc.2"
