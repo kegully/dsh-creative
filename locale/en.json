@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "AI Creative Workshop",
-    "description": "Registers the creative stdio MCP service through mcpManager with project reading, titled poster previews, confirmation-gated video submission, and video status lookup. Includes a local-only web launcher, setup.cmd, and first-use sample data. On enable it checks %USERPROFILE%\\AI-Creative\\.venv and defers registration when the environment is not ready; submit_video refuses to submit when the current DSH client cannot obtain MCP elicitation confirmation."
+    "description": "Registers the creative stdio MCP service through mcpManager with project reading, titled poster previews, confirmation-gated video submission, and video status lookup. Includes the bundled product-recognition and promo-draft bridge, a local-only web launcher, and first-use sample data. On enable it checks and prepares %USERPROFILE%\\AI-Creative\\.venv, then registers when ready; submit_video refuses to submit when the current DSH client cannot obtain MCP elicitation confirmation."
   }
 }

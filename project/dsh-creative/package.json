@@ -1,14 +1,21 @@
 {
   "name": "dsh-creative",
-  "version": "0.1.0",
-  "private": true,
-  "description": "AI创意坊本地工作台组合包：通过 mcpManager 注册 creative stdio 服务，提供项目读取、试排海报、视频提交确认与视频状态查询，并附带本机网页启动脚本、安装脚本与样例数据。",
+  "version": "0.1.2",
+  "description": "AI创意坊本地工作台组合包：通过 mcpManager 注册 creative stdio 服务，提供项目读取、试排海报、视频提交确认与视频状态查询；内置识别桥接，并附带本机网页启动脚本、自动 Python 环境准备脚本与样例数据。",
   "type": "module",
   "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kegully/dsh-creative.git"
+  },
+  "homepage": "https://github.com/kegully/dsh-creative#readme",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./bridge": "./bridge/index.js",
+    "./bridge/locale/*.json": "./bridge/locale/*.json",
+    "./bridge/icon": "./bridge/icon.svg"
   },
   "files": [
     "index.js",
@@ -23,9 +30,11 @@
     "index.html",
     "assets",
     "scripts",
-    "samples"
+    "samples",
+    "bridge"
   ],
   "dsh": {
+    "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
     }

@@ -1,6 +1,6 @@
-# dsh-creative 0.1.1 — AI创意坊
+# dsh-creative 0.1.2 — AI创意坊
 
-AI创意坊的 DSH 组合包：把本项目的本地网页工作台、中文海报排版和视频程序封装在一起，通过 `ctx.mcpManager.register('creative', ...)` 注册名为 `creative` 的 stdio MCP 服务，并提供本机网页启动脚本、环境安装脚本和首次使用样例。
+AI创意坊的 DSH 组合包：把本项目的本地网页工作台、中文海报排版和视频程序封装在一起，通过 `ctx.mcpManager.register('creative', ...)` 注册名为 `creative` 的 stdio MCP 服务，并内置产品识别与宣传初稿桥接（`dsh-creative-bridge`），以及本机网页启动脚本、自动 Python 环境准备脚本和首次使用样例。
 
 本仓库包含 DSH 组合包（仓库根目录）和自定义插件市场索引（`docs/index.json`）。
 
@@ -13,9 +13,10 @@ AI创意坊的 DSH 组合包：把本项目的本地网页工作台、中文海�
 
 | 路径 | 作用 |
 | --- | --- |
-| `package.json` | 包名 `dsh-creative`、版本 `0.1.1`、入口 `./index.js`、补丁 `./cordis.patch.yml` 和显示元数据出口 |
-| `cordis.patch.yml` | 插入本插件行，由 `index.js` 注册 MCP 服务 |
-| `index.js` | 声明 `inject = ['mcpManager']`；启用时检查环境并生成安装指引，环境就绪时调用 `ctx.mcpManager.register`，停用时只注销本次注册 |
+| `package.json` | 包名 `dsh-creative`、版本 `0.1.2`、入口 `./index.js`、补丁 `./cordis.patch.yml`、桥接子路径导出和显示元数据出口 |
+| `cordis.patch.yml` | 插入本插件行（`dsh-creative`）和内置识别桥接行（`dsh-creative-bridge`） |
+| `index.js` | 声明 `inject = ['mcpManager']`；启用时检查环境并生成安装指引，缺少 Python 虚拟环境时自动运行 `setup.cmd`，环境就绪后调用 `ctx.mcpManager.register`，停用时只注销本次注册 |
+| `bridge/` | 内置的 DSH 识别桥接（`dsh-creative/bridge`）：使用 DSH 当前默认多模态模型识别产品图片并生成宣传初稿 |
 | `setup.cmd` | 检查 Python 版本，在 `%USERPROFILE%\AI-Creative` 下创建或复用 `.venv`，安装并检查 `requirements.txt` 依赖 |
 | `start_web.cmd` | 用虚拟环境解释器启动网页，固定监听 `127.0.0.1` |
 | `requirements.txt` | Python 依赖：Pillow、fonttools、mcp、anyio、pydantic |
@@ -30,7 +31,7 @@ AI创意坊的 DSH 组合包：把本项目的本地网页工作台、中文海�
 
 ## 安装
 
-以下步骤由用户在自己的 DSH 和用户目录中执行；本组合包不会自动安装 Python 或 Python 依赖。
+以下步骤由用户在自己的 DSH 和用户目录中执行。Windows 下本组合包会在启用时尝试自动准备 Python 虚拟环境：自动准备会把 DSH 自带的 Python 运行时加入 PATH 作为后备，同时也会使用系统上的 Python 3.10+；自动准备失败时可按下面步骤手动运行 `setup.cmd`。
 
 ### 1. 安装并启用组合包
 
@@ -38,16 +39,20 @@ AI创意坊的 DSH 组合包：把本项目的本地网页工作台、中文海�
 
 - **GitHub 仓库**：在 DSH 的“插件”页选择“添加插件”，输入：
   `https://github.com/kegully/dsh-creative`
-- **自定义插件市场（推荐，固定到发布提交）**：在 DSH 插件页启用实验性的 Custom plugin indexes（自定义插件索引），将下面的索引地址添加到插件市场，再从 Discover（发现）中安装 **AI创意坊** `0.1.1`：
+- **自定义插件市场（推荐，固定到发布提交）**：在 DSH 插件页启用实验性的 Custom plugin indexes（自定义插件索引），将下面的索引地址添加到插件市场，再从 Discover（发现）中安装 **AI创意坊** `0.1.2`：
   `https://kegully.github.io/dsh-creative/index.json`
 
 本地开发时也可以选择仓库根目录作为本地目录安装。仓库根目录就是 DSH 组合包，包含 `package.json`、`cordis.patch.yml` 和 `index.js`。
 
-安装后启用 `dsh-creative`，插件管理页显示的名称应为 **AI创意坊**。如果 DSH 中已经存在名为 `creative` 的 MCP 服务，本插件会保留原服务并暂不注册；请先停用冲突的服务，再停用并重新启用本插件。
+安装后**必须启用** `dsh-creative`，插件管理页显示的名称应为 **AI创意坊**。只安装不启用时不会注册 MCP 服务，也不会出现四个 `mcp__creative__*` 工具。如果 DSH 中已经存在名为 `creative` 的 MCP 服务，本插件会保留原服务并暂不注册；请先停用冲突的服务，再停用并重新启用本插件。
 
 ### 2. 准备 Python 环境
 
-插件安装并启用后，会写入 `%USERPROFILE%\AI-Creative\安装指引.txt`。该文件包含当前安装包内 `setup.cmd` 的完整路径、环境检查结果和未注册原因。如果已经直接取得组合包目录，也可以直接运行其中的 `setup.cmd`。
+插件安装并启用后，会生成 `%USERPROFILE%\AI-Creative\安装指引.txt`。该文件包含当前安装包内 `setup.cmd` 的完整路径、环境检查结果和未注册原因。
+
+Windows 下若 `%USERPROFILE%\AI-Creative\.venv` 不存在或依赖不完整，插件会在后台自动运行组合包内的 `setup.cmd`，并把输出写入 `%USERPROFILE%\AI-Creative\dsh-creative-setup.log`。自动准备完成后，插件会重新检查环境并注册 creative MCP 服务。可以用环境变量 `DSH_CREATIVE_AUTO_SETUP=0` 关闭自动准备。
+
+如果自动准备失败，或希望手动执行，请直接运行安装指引中列出的 `setup.cmd`：
 
 ```bat
 "<组合包目录>\setup.cmd"
@@ -77,9 +82,9 @@ py -3 -m venv "%USERPROFILE%\AI-Creative\.venv"
 
 ### 3. 重新加载并验证
 
-运行 `setup.cmd` 后，在 DSH 插件页先停用再启用 `dsh-creative`，或重启 DSH。`apply(ctx)` 会在每次启用时重新检查环境、重名和工具命名空间。
+环境就绪后，插件会自动注册 `creative` MCP 服务。如果自动准备期间还没有出现工具，请等待准备完成；若仍未出现，请在 DSH 插件页先停用再启用 `dsh-creative`，或重启 DSH。`apply(ctx)` 会在每次启用时重新检查环境、重名和工具命名空间。
 
-环境就绪并成功注册后，新会话或刷新工具列表应能看到四项 `mcp__creative__*` 工具。
+环境就绪并成功注册后，新会话或刷新工具列表应能看到四项 `mcp__creative__*` 工具：`mcp__creative__get_project`、`mcp__creative__render_poster`、`mcp__creative__submit_video`、`mcp__creative__get_video_status`。
 
 `engines.dsh` 要求 `^0.3.0-rc.2`。在其它 DSH 版本安装时，由 DSH 按实际版本校验并提示不兼容；不要随意放宽范围，除非已在目标版本核对接口。
 
@@ -93,6 +98,8 @@ py -3 -m venv "%USERPROFILE%\AI-Creative\.venv"
 - 视频成品：`data\outputs\videos`
 - 视频提交记录：`data\.runtime\creative-server\submissions.json`
 - 安装指引：`%USERPROFILE%\AI-Creative\安装指引.txt`
+- 自动安装日志：`%USERPROFILE%\AI-Creative\dsh-creative-setup.log`
+- 识别桥接发现文件：`data\.runtime\dsh-bridge.json`（运行时生成，含随机令牌，不要复制进组合包）
 
 组合包的 `samples/` 包含 `P04-001` 的授权样例、三款风格素材、样例试排和历史视频，以及使用相对路径的 `project-index.json`。首次启动网页或 MCP 服务任一方时，`scripts/paths.py` 会把样例复制到数据目录，并写入标记文件 `data\.dsh-creative-first-use.json`。
 
@@ -124,7 +131,7 @@ py -3 -m venv "%USERPROFILE%\AI-Creative\.venv"
 
 脚本固定使用 `--host 127.0.0.1`，只在本机回环地址监听，默认地址为 `http://127.0.0.1:8000/`。它使用 `%USERPROFILE%\AI-Creative\.venv\Scripts\python.exe` 和 `%USERPROFILE%\AI-Creative\data`，不会自动启动 MCP 服务，也不依赖 MCP 服务已启动。网页和 MCP 服务可以分别启动、分别停止，共用同一份排版程序、业务入口、数据目录和项目索引。
 
-网页中的产品识别和宣传初稿桥接不在本组合包内。若已启用 DSH 识别桥接，请确认桥接发现文件位于数据目录的 `.runtime\dsh-bridge.json`（或为启动进程设置 `AI_CREATIVE_BRIDGE_FILE`）。桥接令牌只在运行时发现文件中，不得复制进组合包或样例。
+组合包已内置产品识别和宣传初稿桥接（`dsh-creative-bridge`），启用 `dsh-creative` 后会随组合包一起加载。桥接发现文件位于数据目录的 `.runtime\dsh-bridge.json`，与 `start_web.cmd` 默认使用的数据目录一致；也可用 `AI_CREATIVE_BRIDGE_DISCOVERY_FILE`（桥接端）和 `AI_CREATIVE_BRIDGE_FILE`（网页端）覆盖。桥接令牌只在运行时发现文件中，不得复制进组合包或样例。若此前单独安装并启用了 `ai-creative-workbench-bridge`（`project/dsh-bridge`），请先停用旧桥接，避免重复注册同一条路由。
 
 ## 停用、冲突与卸载
 
@@ -138,16 +145,16 @@ py -3 -m venv "%USERPROFILE%\AI-Creative\.venv"
 
 ## 故障处理
 
-- **安装指引显示环境未就绪**：按指引列出的原因处理。常见原因是 `.venv` 不存在、Python 低于 3.10，或虚拟环境缺少 PIL/fontTools/mcp/anyio/pydantic。运行 `setup.cmd` 后重新启用本插件；`apply(ctx)` 每次都会重新检查，不缓存上次结果。
+- **安装指引显示环境未就绪**：查看 `%USERPROFILE%\AI-Creative\dsh-creative-setup.log` 和安装指引列出的原因。常见原因是缺少 Python 3.10+、网络/代理问题，或虚拟环境缺少 PIL/fontTools/mcp/anyio/pydantic。修复后重新启用本插件，或手动运行 `setup.cmd`；`apply(ctx)` 每次都会重新检查，不缓存上次结果。
 - **`setup.cmd` 失败**：查看它打印的退出码和原因。路径含空格是支持的；若创建虚拟环境或 `pip install` 失败，检查 Python 版本、网络、代理和软件源。脚本不会删除已有 `.venv`；损坏的环境请在备份后手动处理。
 - **重名或 `creative` 已被占用**：查看安装指引。先在“插件”页停用占用该名称的其他服务，再停用并重新启用本包或重启 DSH。本包不会自动停用其他服务，也不会注销不是本次注册的服务。
-- **安装后看不到 `mcp__creative__*`**：确认插件行已启用且无版本不兼容；确认环境就绪并已重新启用插件；确认原 `creative` 服务已停用；查看 DSH Host 日志和安装指引。必要时重启 DSH 后再检查新会话。
+- **安装后看不到 `mcp__creative__*`**：确认插件行已启用且无版本不兼容；等待自动环境准备完成，或运行 `setup.cmd` 后重新启用插件；确认原 `creative` 服务已停用；查看 DSH Host 日志、安装指引和 `dsh-creative-setup.log`。必要时重启 DSH 后再检查新会话。
 - **`submit_video` 返回 `VIDEO_CONFIRMATION_UNAVAILABLE`**：当前 DSH 的 MCP client 不提供 elicitation 回调，服务端按要求拒绝提交，不会产生费用。这不是注册接口故障；可在本地网页中由用户点击生成，或改用支持 MCP elicitation 的客户端。返回 `VIDEO_SUBMISSION_NOT_CONFIRMED` 表示确认被拒绝或未选择确认，同样不会提交。
 - **没有密钥**：`get_project`、样例 `get_video_status`、`render_poster` 和本地排版不需要密钥。真实生图或视频提交返回缺少 `SILICONFLOW_API_KEY` 时，检查 `%USERPROFILE%\AI-Creative\data\.env` 是否存在、变量名是否正确；不要把密钥写入样例、聊天记录或组合包。
 - **试排或网页排版失败**：确认测试用的虚拟环境可导入 Pillow 和 fontTools，且组合包内 `assets\fonts` 的字体与许可文件完整；重新运行 `setup.cmd` 并检查启动输出中的排版摘要。
 - **网页打不开或端口被占用**：用 `start_web.cmd 8010` 换端口；确认访问地址是 `http://127.0.0.1:端口/`，不要用 `file://` 打开 `index.html`。脚本只绑定 `127.0.0.1`，不要改成对外监听。
 - **网页与 MCP 的数据不一致**：确认两者使用同一个 `%USERPROFILE%\AI-Creative\data`。本包的 `start_web.cmd` 和插件注册默认都使用该目录；若手工设置 `AI_CREATIVE_DATA_DIR`，两边必须一致。
-- **识别或宣传初稿不可用**：这是 DSH 识别桥接（本包之外）的职责。确认桥接插件已启用，并把发现文件放到数据目录的 `.runtime\dsh-bridge.json`，或设置 `AI_CREATIVE_BRIDGE_FILE`。这不影响样例读取、试排和视频状态查询。
+- **识别或宣传初稿不可用**：确认内置桥接行 `dsh-creative-bridge` 已启用，且旧的 `ai-creative-workbench-bridge` 没有同时启用；确认发现文件位于数据目录的 `.runtime\dsh-bridge.json`，或两端使用一致的 `AI_CREATIVE_BRIDGE_DISCOVERY_FILE` / `AI_CREATIVE_BRIDGE_FILE`。若 DSH 未运行、未登录或默认模型不支持图片输入，桥接会返回明确错误。这不影响样例读取、试排和视频状态查询。
 - **日志**：MCP 服务日志只写入 stderr，可通过 `CREATIVE_SERVER_LOG_LEVEL` 调整级别、通过 `CREATIVE_SERVER_LOG_FILE` 写入文件；日志过滤器会遮蔽常见密钥形态。不要把日志中的桥接令牌或密钥复制到公开位置。
 
 ## 安全与排除项

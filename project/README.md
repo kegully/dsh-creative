@@ -449,6 +449,8 @@ python server.py
 
 桥接插件位于 [dsh-bridge/](dsh-bridge/)，是 Host-only DSH bundle，使用内置 `llm`、`attachments`、`agentDefaultModel` 与 `webServer` 服务，不依赖额外 npm 包。当前桌面 Profile 已通过插件管理能力安装并启用。换用其他 Profile 时，请用 DSH 插件管理界面选择本目录安装，不要手工编辑 Profile 的 `package.json` 或 `cordis.patch.yml`。
 
+`dsh-creative 0.1.2` 起，同一份桥接代码也内置在主组合包的 `dsh-creative/bridge` 子路径中（宿主行 ID `dsh-creative-bridge`），安装并启用主组合包后不再需要单独启用 `dsh-bridge/`。两种方式不要同时启用，以免重复注册 `/_ai-creative` 路由。桥接发现文件现在默认写入数据目录 `.runtime/dsh-bridge.json`，网页端也会兼容读取项目目录的 `.runtime/dsh-bridge.json`。
+
 插件注册本机路由：
 
 - `GET /_ai-creative/health`

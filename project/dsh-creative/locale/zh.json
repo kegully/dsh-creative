@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "AI创意坊",
-    "description": "通过 mcpManager 注册 creative stdio 服务，提供项目读取、带标题试排海报、需用户确认的视频提交和视频状态查询；内含本机网页启动脚本、setup.cmd 与首次使用样例数据。启用时检查 %USERPROFILE%\\AI-Creative\\.venv，未就绪则暂不注册；当前 DSH 不支持 MCP elicitation 时 submit_video 会拒绝提交。"
+    "description": "通过 mcpManager 注册 creative stdio 服务，提供项目读取、带标题试排海报、需用户确认的视频提交和视频状态查询；内置产品识别与宣传初稿桥接、本机网页启动脚本和首次使用样例。启用时检查并自动准备 %USERPROFILE%\\AI-Creative\\.venv，就绪后注册 MCP 服务；当前 DSH 不支持 MCP elicitation 时 submit_video 会拒绝提交。"
   }
 }

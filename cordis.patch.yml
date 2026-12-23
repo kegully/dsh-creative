@@ -1,5 +1,7 @@
-# 加载本组合包入口；入口在 apply(ctx) 中通过 ctx.mcpManager.register('creative', ...)
-# 注册 stdio 服务，因此这里只插入本插件，不再单独配置 dsh-mcp-client 行。
+# 加载本组合包入口：dsh-creative 注册 creative stdio MCP 服务；
+# dsh-creative-bridge 随组合包加载本机识别桥接路由。
 - insert:
     - id: dsh-creative
       name: 'dsh-creative'
+    - id: dsh-creative-bridge
+      name: 'dsh-creative/bridge'

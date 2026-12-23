@@ -1,7 +1,7 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 export const name = 'ai-creative-workbench-bridge';
 export const inject = ['webServer', 'llm', 'attachments', 'agentDefaultModel'];
@@ -12,11 +12,33 @@ const MAX_REQUEST_BYTES = 16 * 1024 * 1024;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const MODEL_TIMEOUT_MS = 120_000;
 
-const PLUGIN_DIR = path.dirname(fileURLToPath(import.meta.url));
-const PROJECT_ROOT = path.resolve(PLUGIN_DIR, '..');
+function userHome() {
+  if (process.platform === 'win32') {
+    return process.env.USERPROFILE?.trim() || os.homedir();
+  }
+
+  return process.env.HOME?.trim() || os.homedir();
+}
+
+function resolveDataRoot() {
+  const dataOverride = process.env.AI_CREATIVE_DATA_DIR?.trim();
+
+  if (dataOverride) {
+    return path.resolve(dataOverride);
+  }
+
+  const homeOverride = process.env.AI_CREATIVE_HOME?.trim();
+  const aiHome = homeOverride
+    ? path.resolve(homeOverride)
+    : path.join(userHome(), 'AI-Creative');
+
+  return path.join(aiHome, 'data');
+}
+
+const DATA_ROOT = resolveDataRoot();
 const DISCOVERY_FILE = process.env.AI_CREATIVE_BRIDGE_DISCOVERY_FILE
   ? path.resolve(process.env.AI_CREATIVE_BRIDGE_DISCOVERY_FILE)
-  : path.join(PROJECT_ROOT, '.runtime', 'dsh-bridge.json');
+  : path.join(DATA_ROOT, '.runtime', 'dsh-bridge.json');
 
 const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 

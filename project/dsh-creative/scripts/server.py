@@ -236,11 +236,36 @@ class ApiError(Exception):
 # ---------------------------------------------------------------------------
 
 
+def _default_data_bridge_discovery_path() -> Path:
+    configured_data = os.environ.get("AI_CREATIVE_DATA_DIR", "").strip()
+    if configured_data:
+        return Path(configured_data).expanduser() / ".runtime" / "dsh-bridge.json"
+
+    home_override = os.environ.get("AI_CREATIVE_HOME", "").strip()
+    if home_override:
+        ai_home = Path(home_override).expanduser()
+    else:
+        try:
+            home = Path.home()
+        except RuntimeError:
+            raw = os.environ.get("USERPROFILE") or os.environ.get("HOME") or os.path.expanduser("~")
+            home = Path(raw)
+        ai_home = home.expanduser() / "AI-Creative"
+
+    return ai_home / "data" / ".runtime" / "dsh-bridge.json"
+
+
 def _bridge_discovery_path() -> Path:
     configured = os.environ.get("AI_CREATIVE_BRIDGE_FILE", "").strip()
     if configured:
         return Path(configured).expanduser()
-    return ROOT / ".runtime" / "dsh-bridge.json"
+    primary = ROOT / ".runtime" / "dsh-bridge.json"
+    if primary.is_file():
+        return primary
+    fallback = _default_data_bridge_discovery_path()
+    if fallback.is_file():
+        return fallback
+    return primary
 
 
 def _is_loopback_host(hostname: str | None) -> bool:
