@@ -40,11 +40,11 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1797993365,
+          "publishTimestamp": 1797993921,
           "source": {
             "type": "git",
             "url": "https://github.com/kegully/dsh-creative.git",
-            "commit": "963eb390829126bf77b20412783c9eac8144ea8b"
+            "commit": "7836a19f860dedd32a9f0eb3e144004ae630d184"
           },
           "engines": {
             "dsh": "^0.3.0-rc.2"
